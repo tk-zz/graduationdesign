@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>潮汐 TIDE · 数据看板</title>
+<style>
+  :root{
+    --ink:#0F172A; --muted:#64748B; --line:#E6EAF2; --bg:#F5F7FB;
+    --blue:#2F4BC7; --green:#34A853; --orange:#E8833A; --red:#B91C1C; --purple:#8B6FD4;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+       background:var(--bg);color:var(--ink);font-size:13px}
+  .app{display:flex;min-height:100vh}
+  aside{width:200px;background:#0F172A;color:#CBD5E1;padding:22px 16px;flex:none}
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:28px}
+  .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#4F6BFF,#2F4BC7);
+        color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+  .brand b{color:#fff;font-size:15px;display:block;line-height:1.2}
+  .brand span{font-size:10px;color:#94A3B8}
+  nav a{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:8px;color:#CBD5E1;
+        text-decoration:none;margin-bottom:4px;font-size:13px}
+  nav a.active{background:#1E293B;color:#fff}
+  nav a span.dot{width:6px;height:6px;border-radius:50%;background:#4F6BFF;display:inline-block}
+  nav a.soon{opacity:.45;cursor:default}
+  .foot{font-size:10px;color:#64748B;margin-top:40px;line-height:1.7}
+  main{flex:1;padding:22px 26px;min-width:0}
+  .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+  h1{font-size:20px;margin:0}
+  .sub{color:var(--muted);font-size:12px;margin-left:10px}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 13px;font-size:12px;
+       cursor:pointer;color:var(--ink)}
+  .btn:hover{border-color:#C7D0E0}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .kpi .label{color:var(--muted);font-size:12px}
+  .kpi .value{font-size:24px;font-weight:700;margin-top:6px}
+  .kpi .hint{font-size:11px;color:var(--muted);margin-top:4px}
+  .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:12px;margin-bottom:16px}
+  .card h2{font-size:13px;margin:0 0 12px;display:flex;align-items:center;gap:6px}
+  .card h2 i{width:3px;height:12px;background:var(--blue);border-radius:2px;display:inline-block}
+  .barrow{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .barrow .name{width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+  .barrow .track{flex:1;height:8px;background:#EEF2F9;border-radius:5px;overflow:hidden}
+  .barrow .fill{height:100%;background:var(--blue);border-radius:5px}
+  .barrow .val{width:42px;text-align:right;font-size:12px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse}
+  th{text-align:left;font-size:11px;color:var(--muted);font-weight:500;padding:6px 8px;border-bottom:1px solid var(--line)}
+  td{padding:8px 8px;border-bottom:1px solid #F1F4F9;font-size:12px;vertical-align:middle}
+  tr:last-child td{border-bottom:none}
+  .badge{display:inline-block;padding:2px 7px;border-radius:5px;font-size:11px;font-weight:600}
+  .b-up{background:#E8F5EC;color:#1E7A3C}
+  .b-burst{background:#FDEEE3;color:#C25A16}
+  .b-down{background:#F1F5F9;color:#64748B}
+  .b-lurk{background:#EEF1F7;color:#5B6779}
+  .ok{color:#1E7A3C;font-weight:600}
+  .err{color:var(--red);font-weight:600}
+  .daily{display:flex;align-items:flex-end;gap:8px;height:110px;padding-top:6px}
+  .day{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
+  .day .col{width:100%;max-width:34px;background:#C7D2FE;border-radius:4px 4px 0 0;min-height:2px}
+  .day .dlabel{font-size:10px;color:var(--muted)}
+  .day .dcount{font-size:10px;color:var(--ink)}
+  .empty{color:var(--muted);padding:16px 0;text-align:center;font-size:12px}
+  .mono{font-variant-numeric:tabular-nums}
+  @media(max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand">
+      <div class="logo">潮</div>
+      <div><b>潮汐</b><span>TIDE · 数据看板</span></div>
+    </div>
+    <nav>
+      <a class="active" href="/dashboard"><span class="dot"></span>数据看板</a>
+      <a class="soon" href="#">热点雷达</a>
+      <a class="soon" href="#">选题推荐</a>
+      <a class="soon" href="#">评估看板</a>
+      <a href="/docs" target="_blank">接口文档 ↗</a>
+    </nav>
+    <div class="foot">v0.1 开发版<br>数据每 30 分钟更新</div>
+  </aside>
+  <main>
+    <div class="top">
+      <div style="display:flex;align-items:baseline">
+        <h1>采集数据看板</h1><span class="sub" id="updated">加载中…</span>
+      </div>
+      <button class="btn" onclick="load()">刷新</button>
+    </div>
+
+    <div class="kpis">
+      <div class="card kpi"><div class="label">原始条目</div><div class="value mono" id="k-raw">–</div>
+        <div class="hint" id="k-platforms">–</div></div>
+      <div class="card kpi"><div class="label">聚合事件</div><div class="value mono" id="k-events">–</div>
+        <div class="hint">跨平台去重后的热点事件</div></div>
+      <div class="card kpi"><div class="label">最近采集</div><div class="value mono" style="font-size:16px" id="k-last">–</div>
+        <div class="hint" id="k-status">–</div></div>
+      <div class="card kpi"><div class="label">覆盖平台</div><div class="value mono" id="k-plats">–</div>
+        <div class="hint">已接入的采集源</div></div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2><i></i>事件机会排行（按 BOI）</h2>
+        <div id="boi-list"><div class="empty">加载中…</div></div>
+      </div>
+      <div class="card">
+        <h2><i></i>每日采集量（原始条目）</h2>
+        <div class="daily" id="daily"><div class="empty">加载中…</div></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card" style="grid-column:1 / -1">
+        <h2><i></i>采集日志（最近 10 次）</h2>
+        <table>
+          <thead><tr><th>时间</th><th>平台</th><th>状态</th><th>新增条目</th><th>新事件</th><th>指标</th><th>耗时</th><th>备注</th></tr></thead>
+          <tbody id="logs"><tr><td colspan="8" class="empty">加载中…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><i></i>热点事件（按 BOI 排序）</h2>
+      <table>
+        <thead><tr><th>事件</th><th>阶段</th><th>热度</th><th>24h 增速</th><th>供给 24h</th><th>BOI</th><th>平台</th></tr></thead>
+        <tbody id="events"><tr><td colspan="7" class="empty">加载中…</td></tr></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<script>
+const PHASE_CLASS = {"上升":"b-up","爆发":"b-burst","衰退":"b-down","潜伏":"b-lurk","长尾":"b-lurk"};
+const fmt = (n, d=1) => (n === null || n === undefined) ? "–" : Number(n).toFixed(d);
+const pct = (n) => (n === null || n === undefined) ? "–" : (n*100).toFixed(0) + "%";
+
+async function getJSON(url){
+  const r = await fetch(url);
+  if(!r.ok) throw new Error(url + " " + r.status);
+  return r.json();
+}
+
+async function load(){
+  try{
+    const [stats, events, logs] = await Promise.all([
+      getJSON("/api/stats"),
+      getJSON("/api/events?limit=200"),
+      getJSON("/api/pipeline/logs?limit=10"),
+    ]);
+    render(stats, events, logs);
+    document.getElementById("updated").textContent =
+      "更新于 " + new Date().toLocaleTimeString("zh-CN", {hour12:false});
+  }catch(e){
+    document.getElementById("updated").textContent = "加载失败：" + e.message;
+  }
+}
+
+function render(stats, events){
+  document.getElementById("k-raw").textContent = stats.raw_items;
+  document.getElementById("k-events").textContent = stats.events;
+  document.getElementById("k-plats").textContent = stats.platforms.length;
+  document.getElementById("k-platforms").textContent =
+    stats.platforms.map(p => p.platform + " " + p.count).join(" · ") || "暂无数据";
+  const last = stats.latest_collect_at;
+  document.getElementById("k-last").textContent = last ? last.replace("T"," ").slice(5,16) : "暂无";
+  document.getElementById("k-status").textContent = last ? "每 30 分钟自动采集" : "尚未采集";
+
+  // BOI 排行
+  const top = events.slice(0, 8);
+  const maxBoi = Math.max(1e-6, ...top.map(e => (e.metric||{}).boi || 0));
+  document.getElementById("boi-list").innerHTML = top.map(e => {
+    const boi = (e.metric||{}).boi || 0;
+    const w = Math.max(3, Math.min(100, boi / maxBoi * 100));
+    return `<div class="barrow">
+      <span class="name" title="${esc(e.name)}">${esc(e.name)}</span>
+      <span class="track"><span class="fill" style="width:${w}%"></span></span>
+      <span class="val mono">${fmt(boi,2)}</span></div>`;
+  }).join("") || '<div class="empty">暂无事件</div>';
+
+  // 每日采集量
+  const daily = stats.daily_raw.slice(-7);
+  const maxDay = Math.max(1, ...daily.map(d => d.count));
+  document.getElementById("daily").innerHTML = daily.length ? daily.map(d => `
+    <div class="day">
+      <span class="dcount">${d.count}</span>
+      <div class="col" style="height:${Math.max(4, d.count / maxDay * 80)}px"></div>
+      <span class="dlabel">${String(d.date).slice(5)}</span>
+    </div>`).join("") : '<div class="empty">暂无采集记录</div>';
+
+  // 日志
+  const logs = arguments[2] || [];
+  document.getElementById("logs").innerHTML = logs.map(l => `
+    <tr>
+      <td class="mono">${l.created_at ? l.created_at.replace("T"," ").slice(0,19) : "–"}</td>
+      <td>${esc(l.platform)}</td>
+      <td class="${l.status==='ok'?'ok':'err'}">${l.status==='ok'?'正常':'失败'}</td>
+      <td class="mono">${l.raw_items}</td>
+      <td class="mono">${l.new_events}</td>
+      <td class="mono">${l.metrics}</td>
+      <td class="mono">${l.duration_ms} ms</td>
+      <td>${esc(l.message || "")}</td>
+    </tr>`).join("") || '<tr><td colspan="8" class="empty">暂无采集日志</td></tr>';
+
+  // 事件表
+  document.getElementById("events").innerHTML = events.slice(0, 30).map(e => {
+    const m = e.metric || {};
+    return `<tr>
+      <td>${esc(e.name)}</td>
+      <td><span class="badge ${PHASE_CLASS[e.phase]||'b-lurk'}">${esc(e.phase||'–')}</span></td>
+      <td class="mono">${fmt(m.heat,0)}</td>
+      <td class="mono">${pct(m.heat_growth_24h)}</td>
+      <td class="mono">${m.supply_24h ?? '–'}</td>
+      <td class="mono">${fmt(m.boi,2)}</td>
+      <td>${(e.platforms||[]).join(" ")}</td>
+    </tr>`;
+  }).join("") || '<tr><td colspan="7" class="empty">暂无事件</td></tr>';
+}
+
+function esc(s){
+  return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+load();
+setInterval(load, 30000);
+</script>
+</body>
+</html>

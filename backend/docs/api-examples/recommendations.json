@@ -1,0 +1,133 @@
+{
+  "batch_id": "0fb533f7eacb",
+  "items": [
+    {
+      "id": 1,
+      "batch_id": "0fb533f7eacb",
+      "rank": 1,
+      "score": 77.1,
+      "sub_scores": {
+        "match": 100.0,
+        "heat": 79.2,
+        "novelty": 94.0,
+        "competition": 50.0,
+        "timeliness": 100.0,
+        "risk": 0.0,
+        "total": 77.1
+      },
+      "reason": "热度与匹配度均衡，具备较高可执行性：匹配度 100 / 热度 79 / 新颖度 94 / 竞争度 50",
+      "event": {
+        "id": 9,
+        "name": "哈尔滨 铁锅炖 排队",
+        "phase": "上升",
+        "summary": null
+      },
+      "metric": {
+        "ts": "2026-12-22T07:00:00",
+        "heat": 56437.5,
+        "heat_growth_24h": 0.2974137931034483,
+        "acceleration": 0.2974137931034483,
+        "supply_24h": 3,
+        "supply_growth": 0.5,
+        "head_concentration": null,
+        "boi": 0.43247126436781613
+      }
+    },
+    {
+      "id": 2,
+      "batch_id": "0fb533f7eacb",
+      "rank": 2,
+      "score": 76.7,
+      "sub_scores": {
+        "match": 100.0,
+        "heat": 76.8,
+        "novelty": 94.0,
+        "competition": 50.0,
+        "timeliness": 100.0,
+        "risk": 0.0,
+        "total": 76.7
+      },
+      "reason": "热度与匹配度均衡，具备较高可执行性：匹配度 100 / 热度 77 / 新颖度 94 / 竞争度 50",
+      "event": {
+        "id": 11,
+        "name": "路边摊 炒面 年味",
+        "phase": "上升",
+        "summary": null
+      },
+      "metric": {
+        "ts": "2026-12-22T07:00:00",
+        "heat": 40450.0,
+        "heat_growth_24h": 0.24845679012345678,
+        "acceleration": 0.24845679012345678,
+        "supply_24h": 3,
+        "supply_growth": 0.5,
+        "head_concentration": null,
+        "boi": 0.41615226337448563
+      }
+    },
+    {
+      "id": 3,
+      "batch_id": "0fb533f7eacb",
+      "rank": 3,
+      "score": 76.7,
+      "sub_scores": {
+        "match": 100.0,
+        "heat": 77.0,
+        "novelty": 94.0,
+        "competition": 50.0,
+        "timeliness": 100.0,
+        "risk": 0.0,
+        "total": 76.7
+      },
+      "reason": "热度与匹配度均衡，具备较高可执行性：匹配度 100 / 热度 77 / 新颖度 94 / 竞争度 50",
+      "event": {
+        "id": 10,
+        "name": "小城早餐店 排队两小时",
+        "phase": "上升",
+        "summary": null
+      },
+      "metric": {
+        "ts": "2026-12-22T07:00:00",
+        "heat": 41784.2,
+        "heat_growth_24h": 0.2267821491485613,
+        "acceleration": 0.2267821491485613,
+        "supply_24h": 3,
+        "supply_growth": 0.5,
+        "head_concentration": null,
+        "boi": 0.4089273830495204
+      }
+    },
+    {
+      "id": 4,
+      "batch_id": "0fb533f7eacb",
+      "rank": 4,
+      "score": 66.9,
+      "sub_scores": {
+        "match": 100.0,
+        "heat": 69.2,
+        "novelty": 94.0,
+        "competition": 50.0,
+        "timeliness": 45.0,
+        "risk": 0.0,
+        "total": 66.9
+      },
+      "reason": "热度与匹配度均衡，具备较高可执行性：匹配度 100 / 热度 69 / 新颖度 94 / 竞争度 50",
+      "event": {
+        "id": 5,
+        "name": "菜市场文学：把日子写成诗",
+        "phase": "长尾",
+        "summary": null
+      },
+      "metric": {
+        "ts": "2026-12-22T07:00:00",
+        "heat": 14100.0,
+        "heat_growth_24h": -0.04081632653061224,
+        "acceleration": -0.04081632653061224,
+        "supply_24h": 3,
+        "supply_growth": 0.5,
+        "head_concentration": null,
+        "boi": 0.31972789115646255
+      }
+    }
+  ]
+}

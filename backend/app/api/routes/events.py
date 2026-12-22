@@ -1,0 +1,59 @@
+from fastapi import APIRouter, Depends, HTTPException, Query
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.api.routes.serializers import event_to_dict, metric_to_dict
+from app.db.session import get_db
+from app.models import Event, EventMetric, EventSource, RawItem
+from app.services.recommend.scoring import latest_metric
+
+router = APIRouter(prefix="/api/events", tags=["events"])
+
+
+@router.get("")
+def list_events(
+    phase: str | None = None,
+    limit: int = Query(50, ge=1, le=200),
+    db: Session = Depends(get_db),
+) -> list[dict]:
+    stmt = select(Event)
+    if phase:
+        stmt = stmt.where(Event.phase == phase)
+    events = db.execute(stmt).scalars().all()
+    rows = []
+    for ev in events:
+        m = latest_metric(db, ev.id)
+        rows.append(event_to_dict(db, ev, m))
+    rows.sort(key=lambda r: (r["metric"] or {}).get("boi") or 0, reverse=True)
+    return rows[:limit]
+
+
+@router.get("/{event_id}")
+def get_event(event_id: int, db: Session = Depends(get_db)) -> dict:
+    ev = db.get(Event, event_id)
+    if ev is None:
+        raise HTTPException(status_code=404, detail="event not found")
+    metrics = db.execute(
+        select(EventMetric).where(EventMetric.event_id == ev.id).order_by(EventMetric.ts)
+    ).scalars().all()
+    sources = db.execute(
+        select(RawItem, EventSource)
+        .join(EventSource, EventSource.raw_item_id == RawItem.id)
+        .where(EventSource.event_id == ev.id)
+        .order_by(RawItem.heat_value.desc())
+        .limit(20)
+    ).all()
+    m = metrics[-1] if metrics else None
+    data = event_to_dict(db, ev, m)
+    data["metric_history"] = [metric_to_dict(x) for x in metrics]
+    data["sources"] = [
+        {
+            "platform": raw.platform,
+            "title": raw.title,
+            "url": raw.url,
+            "heat": raw.heat_value,
+            "fetched_at": raw.fetched_at.isoformat() if raw.fetched_at else None,
+        }
+        for raw, _ in sources
+    ]
+    return data

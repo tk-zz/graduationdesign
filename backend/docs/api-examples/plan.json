@@ -1,0 +1,118 @@
+{
+  "id": 1,
+  "recommendation_id": 1,
+  "event_id": 9,
+  "account_id": 1,
+  "titles": [
+    "哈尔滨 铁锅炖 排队，我替你拆了一遍",
+    "关于哈尔滨 铁锅炖 排队，三点说清楚",
+    "哈尔滨 铁锅炖 排队：真正值得做的是什么"
+  ],
+  "angle": "从「哈尔滨 铁锅炖 排队」切入，结合账号定位给出可落地的差异化角度。",
+  "hook": "0-2 秒用强对比画面抛出问题，2-3 秒给出悬念。",
+  "storyboard": [
+    {
+      "seq": 1,
+      "shot": "分镜 1：围绕事件核心画面展开",
+      "duration": "4s",
+      "subtitle": ""
+    },
+    {
+      "seq": 2,
+      "shot": "分镜 2：围绕事件核心画面展开",
+      "duration": "4s",
+      "subtitle": ""
+    },
+    {
+      "seq": 3,
+      "shot": "分镜 3：围绕事件核心画面展开",
+      "duration": "4s",
+      "subtitle": ""
+    },
+    {
+      "seq": 4,
+      "shot": "分镜 4：围绕事件核心画面展开",
+      "duration": "4s",
+      "subtitle": ""
+    },
+    {
+      "seq": 5,
+      "shot": "分镜 5：围绕事件核心画面展开",
+      "duration": "4s",
+      "subtitle": ""
+    },
+    {
+      "seq": 6,
+      "shot": "分镜 6：围绕事件核心画面展开",
+      "duration": "4s",
+      "subtitle": ""
+    }
+  ],
+  "evidence": {
+    "event": {
+      "id": 9,
+      "name": "哈尔滨 铁锅炖 排队",
+      "summary": null,
+      "phase": "上升"
+    },
+    "metric": {
+      "heat": 56437.5,
+      "heat_growth_24h": 0.2974137931034483,
+      "supply_24h": 3,
+      "head_concentration": null,
+      "boi": 0.43247126436781613
+    },
+    "account": {
+      "name": "小城食记",
+      "domain": "美食探店",
+      "formats": [
+        "竖屏",
+        "60-90s"
+      ]
+    },
+    "sources": [
+      {
+        "platform": "weibo",
+        "title": "哈尔滨 铁锅炖 排队",
+        "url": "https://s.weibo.com/weibo?q=哈尔滨 铁锅炖 排队",
+        "heat": 56437.5
+      },
+      {
+        "platform": "weibo",
+        "title": "哈尔滨 铁锅炖 排队",
+        "url": "https://s.weibo.com/weibo?q=哈尔滨 铁锅炖 排队",
+        "heat": 53625.0
+      },
+      {
+        "platform": "weibo",
+        "title": "哈尔滨 铁锅炖 排队",
+        "url": "https://s.weibo.com/weibo?q=哈尔滨 铁锅炖 排队",
+        "heat": 50250.0
+      },
+      {
+        "platform": "weibo",
+        "title": "哈尔滨 铁锅炖 排队",
+        "url": "https://s.weibo.com/weibo?q=哈尔滨 铁锅炖 排队",
+        "heat": 43500.0
+      },
+      {
+        "platform": "weibo",
+        "title": "哈尔滨 铁锅炖 排队",
+        "url": "https://s.weibo.com/weibo?q=哈尔滨 铁锅炖 排队",
+        "heat": 36750.0
+      }
+    ]
+  },
+  "quality": {
+    "relevance": 0,
+    "novelty": 0,
+    "actionability": 0,
+    "factuality": 0
+  },
+  "risk": [
+    "示例数据，未接入真实大模型，请配置 LLM_API_KEY 后重新生成。"
+  ],
+  "model": "stub-template",
+  "prompt_version": "v1",
+  "created_at": "2026-12-22T07:07:46.461837"
+}

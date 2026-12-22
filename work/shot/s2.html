@@ -1,0 +1,148 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+     background:#E9EDF4;color:#1A2233;-webkit-font-smoothing:antialiased}
+.wrap{padding:28px 40px}
+.cap{font-size:15px;color:#5B6779;margin:0 0 10px 2px;font-weight:600;letter-spacing:.5px}
+.cap b{color:#1A2233}
+.app{width:1440px;height:900px;display:flex;background:#F4F6FA;overflow:hidden;
+     border-radius:12px;box-shadow:0 6px 30px rgba(15,23,42,.10);position:relative}
+/* sidebar */
+.side{width:196px;background:#101828;color:#C7D0E0;display:flex;flex-direction:column;padding:20px 14px;flex:0 0 196px}
+.logo{display:flex;align-items:center;gap:9px;padding:2px 6px 20px}
+.logo .mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#4F7DF3,#7C5CF0);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:700}
+.logo .nm{font-size:16px;font-weight:700;color:#fff;letter-spacing:1px}
+.logo .sub{font-size:10px;color:#7A879E;letter-spacing:.6px;margin-top:2px}
+.nav{display:flex;flex-direction:column;gap:3px;margin-top:6px}
+.nav a{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:8px;font-size:13px;color:#AEBACD;text-decoration:none}
+.nav a.on{background:#22304A;color:#fff;font-weight:600}
+.nav a .ic{width:16px;text-align:center;opacity:.85;font-size:13px}
+.side .foot{margin-top:auto;font-size:11px;color:#5D6B82;line-height:1.6;padding:10px}
+/* main */
+.main{flex:1;padding:16px 20px 14px;display:flex;flex-direction:column;overflow:hidden}
+.top{height:44px;display:flex;align-items:center;justify-content:space-between;flex:0 0 44px}
+.h1{font-size:19px;font-weight:700;letter-spacing:.3px}
+.h1 span{font-size:12px;color:#7A879C;font-weight:400;margin-left:10px;letter-spacing:0}
+.top .r{display:flex;align-items:center;gap:8px;font-size:12px;color:#6B7789}
+.ava{width:26px;height:26px;border-radius:50%;background:#DCE4F5;color:#3B5BDB;display:flex;
+     align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.card{background:#fff;border:1px solid #E6EAF2;border-radius:10px}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11px;
+      background:#F1F4F9;color:#5B6779;border:1px solid #E6EAF2}
+.chip.on{background:#EDF2FE;color:#2F4BC7;border-color:#C9D8FB;font-weight:600}
+.mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:600}
+.b-rise{background:#E7F6EC;color:#0E7A3E}
+.b-burst{background:#FFF0E6;color:#C2410C}
+.b-lurk{background:#EEF1F6;color:#5B6779}
+.b-long{background:#F0EDFB;color:#6D4AC0}
+.b-down{background:#FDECEC;color:#B91C1C}
+.muted{color:#7A879C}
+.tiny{font-size:11px}
+.sec{font-size:12px;font-weight:700;color:#404B5E;letter-spacing:.4px;margin-bottom:8px;display:flex;
+     align-items:center;justify-content:space-between}
+.sec i{display:inline-block;width:3px;height:11px;border-radius:2px;background:#4F7DF3;margin-right:6px;vertical-align:-1px;font-style:normal}
+table{border-collapse:collapse;width:100%}
+th{font-size:11px;color:#8794A8;font-weight:600;text-align:left;padding:6px 8px;border-bottom:1px solid #EDF0F6;white-space:nowrap}
+td{font-size:12px;padding:5px 8px;border-bottom:1px solid #F2F4F9;color:#2A3446}
+tr:last-child td{border-bottom:none}
+.btn{padding:6px 12px;border-radius:7px;font-size:12px;font-weight:600;background:#2F4BC7;color:#fff;border:none}
+.btn.ghost{background:#fff;color:#2F4BC7;border:1px solid #C9D8FB}
+.bar{height:5px;border-radius:3px;background:#EDF0F6;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px;background:#4F7DF3}
+.wrap{padding:0!important}.cap{display:none!important}body{background:#fff}</style></head><body>
+<div class="wrap"><div class="cap"><b>屏 2</b>　事件详情 —— "什么时候做"的判断依据：热度曲线 + 供需缺口 + 头部集中度</div>
+<div class="app">
+<div class="side">
+  <div class="logo"><div class="mark">潮</div>
+    <div><div class="nm">潮汐</div><div class="sub">TIDE · 选题决策</div></div></div>
+  <div class="nav"><a class="" href="#"><span class="ic">◉</span>热点雷达</a><a class="on" href="#"><span class="ic">◈</span>事件详情</a><a class="" href="#"><span class="ic">✦</span>选题推荐</a><a class="" href="#"><span class="ic">▤</span>评估看板</a><a class="" href="#"><span class="ic">◍</span>账号管理</a></div>
+  <div class="foot">热点 × 账号 × 时机<br>v0.3 演示版 · 示例数据</div>
+</div><div class="main">
+<div class="top"><div class="h1">冷空气南下 多地气温断崖式下跌<span>｜抖音 · 微博 · B站 ｜首次出现 12-05 09:12</span></div>
+    <div class="r"><span class="chip">数据更新 12:00</span>
+    <span class="chip on">抖音 · 微博 · B站</span>
+    <div class="ava">食</div><span>小城食记</span></div></div>
+<div style="display:flex;gap:8px;margin:10px 0 12px;align-items:center">
+  <span class="badge b-rise">● 上升期 · 第 2 天</span>
+  <span class="chip">事件 ID ev_2041</span>
+  <span class="chip">已合并 3 平台 47 个话题标签</span>
+  <span class="chip">生命周期预测：预计 36h 后进入爆发期</span>
+</div>
+<div style="display:grid;grid-template-columns:1fr 340px;gap:14px">
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="card" style="padding:14px 16px 6px">
+      <div class="sec"><span><i></i>热度曲线（每小时）</span>
+        <span class="tiny"><span style="color:#2F4BC7">━ 实际</span>　
+        <span style="color:#9B7BF0">┄ 预测 12h</span></span></div>
+      <svg width="700" height="228" viewBox="0 0 700 228"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F4BC7" stop-opacity=".22"/><stop offset="1" stop-color="#2F4BC7" stop-opacity="0"/></linearGradient></defs><line x1="42" y1="14.0" x2="686.0" y2="14.0" stroke="#EDF0F6" stroke-width="1"/><text x="34" y="17.5" font-size="10" fill="#9AA6B8" text-anchor="end">97</text><line x1="42" y1="61.0" x2="686.0" y2="61.0" stroke="#EDF0F6" stroke-width="1"/><text x="34" y="64.5" font-size="10" fill="#9AA6B8" text-anchor="end">73</text><line x1="42" y1="108.0" x2="686.0" y2="108.0" stroke="#EDF0F6" stroke-width="1"/><text x="34" y="111.5" font-size="10" fill="#9AA6B8" text-anchor="end">49</text><line x1="42" y1="155.0" x2="686.0" y2="155.0" stroke="#EDF0F6" stroke-width="1"/><text x="34" y="158.5" font-size="10" fill="#9AA6B8" text-anchor="end">24</text><line x1="42" y1="202.0" x2="686.0" y2="202.0" stroke="#EDF0F6" stroke-width="1"/><text x="34" y="205.5" font-size="10" fill="#9AA6B8" text-anchor="end">0</text><polygon points="42.0,179.6 59.4,177.9 76.8,177.1 94.2,176.0 111.6,174.9 129.0,171.1 146.4,168.5 163.8,166.7 181.2,163.6 198.6,161.4 216.1,158.9 233.5,153.4 250.9,148.2 268.3,146.7 285.7,137.7 303.1,136.5 320.5,131.5 337.9,127.8 355.3,114.5 372.7,110.8 390.1,103.3 407.5,99.5 424.9,99.3 442.3,89.6 459.7,80.8 477.1,78.6 494.5,60.3 511.9,60.9 529.4,56.6 546.8,38.5 546.8,202.0 42.0,202.0" fill="url(#g1)"/><polyline points="42.0,179.6 59.4,177.9 76.8,177.1 94.2,176.0 111.6,174.9 129.0,171.1 146.4,168.5 163.8,166.7 181.2,163.6 198.6,161.4 216.1,158.9 233.5,153.4 250.9,148.2 268.3,146.7 285.7,137.7 303.1,136.5 320.5,131.5 337.9,127.8 355.3,114.5 372.7,110.8 390.1,103.3 407.5,99.5 424.9,99.3 442.3,89.6 459.7,80.8 477.1,78.6 494.5,60.3 511.9,60.9 529.4,56.6 546.8,38.5" fill="none" stroke="#2F4BC7" stroke-width="2.2" stroke-linejoin="round"/><circle cx="546.8" cy="38.5" r="3.6" fill="#fff" stroke="#2F4BC7" stroke-width="2"/><polyline points="546.8,38.5 564.2,33.7 581.6,35.0 599.0,31.8 616.4,13.9 633.8,22.2 651.2,20.1 668.6,9.2 686.0,11.1" fill="none" stroke="#9B7BF0" stroke-width="2" stroke-dasharray="6,4"/><line x1="546.8" y1="14" x2="546.8" y2="202" stroke="#C9D2E3" stroke-dasharray="4,4"/><text x="546.8" y="26" font-size="10" fill="#7A879C" text-anchor="middle">now</text><text x="42.0" y="220" font-size="10" fill="#9AA6B8" text-anchor="middle">-48h</text><text x="203.0" y="220" font-size="10" fill="#9AA6B8" text-anchor="middle">-36h</text><text x="364.0" y="220" font-size="10" fill="#9AA6B8" text-anchor="middle">-24h</text><text x="525.0" y="220" font-size="10" fill="#9AA6B8" text-anchor="middle">-12h</text><text x="686.0" y="220" font-size="10" fill="#9AA6B8" text-anchor="middle">现在</text></svg>
+    </div>
+    <div class="card" style="padding:14px 16px 6px">
+      <div class="sec"><span><i></i>需求 vs 供给（归一化后）</span>
+        <span class="tiny"><span style="color:#2F4BC7">━ 需求</span>　
+        <span style="color:#E8833A">┄ 供给</span>　阴影＝缺口</span></div>
+      <svg width="700" height="164" viewBox="0 0 700 164"><line x1="42" y1="12.0" x2="688.0" y2="12.0" stroke="#EDF0F6"/><line x1="42" y1="54.7" x2="688.0" y2="54.7" stroke="#EDF0F6"/><line x1="42" y1="97.3" x2="688.0" y2="97.3" stroke="#EDF0F6"/><line x1="42" y1="140.0" x2="688.0" y2="140.0" stroke="#EDF0F6"/><polygon points="42.0,126.9 70.1,125.2 98.2,122.3 126.3,118.7 154.3,117.4 182.4,114.3 210.5,110.5 238.6,104.4 266.7,103.7 294.8,96.4 322.9,92.6 351.0,92.0 379.0,84.8 407.1,81.0 435.2,76.7 463.3,66.5 491.4,70.7 519.5,66.9 547.6,51.5 575.7,52.8 603.7,50.4 631.8,43.6 659.9,37.9 688.0,23.6 688.0,60.6 659.9,63.6 631.8,64.0 603.7,54.7 575.7,59.2 547.6,61.9 519.5,66.2 491.4,78.7 463.3,79.4 435.2,73.9 407.1,85.7 379.0,83.7 351.0,80.5 322.9,82.6 294.8,89.6 266.7,89.2 238.6,94.9 210.5,100.9 182.4,98.3 154.3,102.7 126.3,102.4 98.2,109.0 70.1,112.0 42.0,115.2" fill="#4F7DF3" opacity=".07"/><polyline points="42.0,126.9 70.1,125.2 98.2,122.3 126.3,118.7 154.3,117.4 182.4,114.3 210.5,110.5 238.6,104.4 266.7,103.7 294.8,96.4 322.9,92.6 351.0,92.0 379.0,84.8 407.1,81.0 435.2,76.7 463.3,66.5 491.4,70.7 519.5,66.9 547.6,51.5 575.7,52.8 603.7,50.4 631.8,43.6 659.9,37.9 688.0,23.6" fill="none" stroke="#2F4BC7" stroke-width="2" stroke-linejoin="round"/><polyline points="42.0,115.2 70.1,112.0 98.2,109.0 126.3,102.4 154.3,102.7 182.4,98.3 210.5,100.9 238.6,94.9 266.7,89.2 294.8,89.6 322.9,82.6 351.0,80.5 379.0,83.7 407.1,85.7 435.2,73.9 463.3,79.4 491.4,78.7 519.5,66.2 547.6,61.9 575.7,59.2 603.7,54.7 631.8,64.0 659.9,63.6 688.0,60.6" fill="none" stroke="#E8833A" stroke-width="2" stroke-dasharray="5,4" stroke-linejoin="round"/><text x="42.0" y="158" font-size="10" fill="#9AA6B8" text-anchor="middle">-24h</text><text x="203.5" y="158" font-size="10" fill="#9AA6B8" text-anchor="middle">-18h</text><text x="365.0" y="158" font-size="10" fill="#9AA6B8" text-anchor="middle">-12h</text><text x="526.5" y="158" font-size="10" fill="#9AA6B8" text-anchor="middle">-6h</text><text x="688.0" y="158" font-size="10" fill="#9AA6B8" text-anchor="middle">现在</text></svg>
+      <div class="tiny muted" style="padding:0 0 8px">需求涨了 6.8 倍，供给只涨了 2.1 倍 → 缺口扩大，此刻入场仍有位置</div>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="card" style="padding:14px">
+      <div class="sec"><span><i></i>关键指标</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px dashed #F0F3F8">
+        <span class="tiny" style="color:#5B6779">当前热度</span>
+        <span><span class="mono" style="font-size:15px;font-weight:700;color:#1A2233">82.4</span>
+        <span class="tiny muted" style="margin-left:6px">全平台第 3</span></span></div><div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px dashed #F0F3F8">
+        <span class="tiny" style="color:#5B6779">24h 增速</span>
+        <span><span class="mono" style="font-size:15px;font-weight:700;color:#0E7A3E">+147%</span>
+        <span class="tiny muted" style="margin-left:6px">同类均值 +34%</span></span></div><div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px dashed #F0F3F8">
+        <span class="tiny" style="color:#5B6779">加速度</span>
+        <span><span class="mono" style="font-size:15px;font-weight:700;color:#0E7A3E">+0.31</span>
+        <span class="tiny muted" style="margin-left:6px">仍在加快</span></span></div><div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px dashed #F0F3F8">
+        <span class="tiny" style="color:#5B6779">供给侧新增</span>
+        <span><span class="mono" style="font-size:15px;font-weight:700;color:#1A2233">320 条</span>
+        <span class="tiny muted" style="margin-left:6px">24h 内，含 6 个头部</span></span></div><div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px dashed #F0F3F8">
+        <span class="tiny" style="color:#5B6779">头部集中度</span>
+        <span><span class="mono" style="font-size:15px;font-weight:700;color:#0E7A3E">0.18</span>
+        <span class="tiny muted" style="margin-left:6px">低·无垄断</span></span></div><div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px dashed #F0F3F8">
+        <span class="tiny" style="color:#5B6779">机会指数 BOI</span>
+        <span><span class="mono" style="font-size:15px;font-weight:700;color:#0E7A3E">3.7</span>
+        <span class="tiny muted" style="margin-left:6px">需求 / 供给</span></span></div>
+    </div>
+    <div class="card" style="padding:14px;flex:1">
+      <div class="sec"><span><i></i>阶段时间轴</span></div>
+      <div style="display:flex;align-items:center;gap:0;margin:14px 0 6px">
+        <div style="flex:1;height:6px;border-radius:3px;background:#9AA6B8"></div>
+        <div style="flex:2;height:6px;border-radius:3px;background:#34A853;box-shadow:0 0 0 3px rgba(52,168,83,.15)"></div>
+        <div style="flex:1.2;height:6px;border-radius:3px;background:#EDF0F6"></div>
+        <div style="flex:1.5;height:6px;border-radius:3px;background:#EDF0F6"></div>
+      </div>
+      <div style="display:flex;font-size:10.5px;color:#8794A8">
+        <span style="flex:1">潜伏</span><span style="flex:2;color:#0E7A3E;font-weight:700">上升 ← 当前</span>
+        <span style="flex:1.2">爆发</span><span style="flex:1.5">衰退 / 长尾</span>
+      </div>
+      <div class="tiny" style="margin-top:16px;line-height:1.7;color:#404B5E">
+        <b>系统判断：</b>处于上升期第 2 天，需求增速（+147%）显著高于供给增速（+61%），
+        头部集中度仅 0.18，说明尚未被大号垄断。<br>
+        <b>建议：</b>窗口期约 24–36 小时，优先出 1 条，不建议做系列。
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" style="padding:12px 16px;margin-top:12px">
+  <div class="sec"><span><i></i>供给侧：该事件下近期高表现作品（用于判断"生产难度"与"切入角度"）</span>
+    <span class="tiny muted">共 320 条 · 展示 top5</span></div>
+  <table><thead><tr><th>作品</th><th>账号</th><th>粉丝</th><th>播放</th><th>发布</th><th>完播率</th></tr></thead>
+  <tbody><tr><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">零下 8 度，我在哈尔滨喝了 7 碗汤</td>
+      <td>东北一家人</td><td class="mono">8.2w</td><td class="mono" style="font-weight:600">126.4w</td>
+      <td class="mono muted">5h</td><td class="mono">38.2%</td></tr><tr><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">寒潮来了，外卖小哥的一天</td>
+      <td>城市切片</td><td class="mono">2.1w</td><td class="mono" style="font-weight:600">88.7w</td>
+      <td class="mono muted">3h</td><td class="mono">41.6%</td></tr><tr><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">气温断崖下跌，这 3 件衣服别穿了</td>
+      <td>穿搭小七</td><td class="mono">15.6w</td><td class="mono" style="font-weight:600">64.2w</td>
+      <td class="mono muted">6h</td><td class="mono">35.1%</td></tr><tr><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">南方人第一次见零下 20 度</td>
+      <td>南北方差异</td><td class="mono">43.9w</td><td class="mono" style="font-weight:600">52.8w</td>
+      <td class="mono muted">9h</td><td class="mono">33.7%</td></tr><tr><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">降温了，火锅店老板笑疯了</td>
+      <td>街角观察</td><td class="mono">6.4w</td><td class="mono" style="font-weight:600">47.3w</td>
+      <td class="mono muted">7h</td><td class="mono">36.9%</td></tr></tbody></table>
+</div>
+</div></div></div></body></html>

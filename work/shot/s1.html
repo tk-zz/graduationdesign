@@ -1,0 +1,274 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+     background:#E9EDF4;color:#1A2233;-webkit-font-smoothing:antialiased}
+.wrap{padding:28px 40px}
+.cap{font-size:15px;color:#5B6779;margin:0 0 10px 2px;font-weight:600;letter-spacing:.5px}
+.cap b{color:#1A2233}
+.app{width:1440px;height:900px;display:flex;background:#F4F6FA;overflow:hidden;
+     border-radius:12px;box-shadow:0 6px 30px rgba(15,23,42,.10);position:relative}
+/* sidebar */
+.side{width:196px;background:#101828;color:#C7D0E0;display:flex;flex-direction:column;padding:20px 14px;flex:0 0 196px}
+.logo{display:flex;align-items:center;gap:9px;padding:2px 6px 20px}
+.logo .mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#4F7DF3,#7C5CF0);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:700}
+.logo .nm{font-size:16px;font-weight:700;color:#fff;letter-spacing:1px}
+.logo .sub{font-size:10px;color:#7A879E;letter-spacing:.6px;margin-top:2px}
+.nav{display:flex;flex-direction:column;gap:3px;margin-top:6px}
+.nav a{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:8px;font-size:13px;color:#AEBACD;text-decoration:none}
+.nav a.on{background:#22304A;color:#fff;font-weight:600}
+.nav a .ic{width:16px;text-align:center;opacity:.85;font-size:13px}
+.side .foot{margin-top:auto;font-size:11px;color:#5D6B82;line-height:1.6;padding:10px}
+/* main */
+.main{flex:1;padding:16px 20px 14px;display:flex;flex-direction:column;overflow:hidden}
+.top{height:44px;display:flex;align-items:center;justify-content:space-between;flex:0 0 44px}
+.h1{font-size:19px;font-weight:700;letter-spacing:.3px}
+.h1 span{font-size:12px;color:#7A879C;font-weight:400;margin-left:10px;letter-spacing:0}
+.top .r{display:flex;align-items:center;gap:8px;font-size:12px;color:#6B7789}
+.ava{width:26px;height:26px;border-radius:50%;background:#DCE4F5;color:#3B5BDB;display:flex;
+     align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.card{background:#fff;border:1px solid #E6EAF2;border-radius:10px}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11px;
+      background:#F1F4F9;color:#5B6779;border:1px solid #E6EAF2}
+.chip.on{background:#EDF2FE;color:#2F4BC7;border-color:#C9D8FB;font-weight:600}
+.mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:600}
+.b-rise{background:#E7F6EC;color:#0E7A3E}
+.b-burst{background:#FFF0E6;color:#C2410C}
+.b-lurk{background:#EEF1F6;color:#5B6779}
+.b-long{background:#F0EDFB;color:#6D4AC0}
+.b-down{background:#FDECEC;color:#B91C1C}
+.muted{color:#7A879C}
+.tiny{font-size:11px}
+.sec{font-size:12px;font-weight:700;color:#404B5E;letter-spacing:.4px;margin-bottom:8px;display:flex;
+     align-items:center;justify-content:space-between}
+.sec i{display:inline-block;width:3px;height:11px;border-radius:2px;background:#4F7DF3;margin-right:6px;vertical-align:-1px;font-style:normal}
+table{border-collapse:collapse;width:100%}
+th{font-size:11px;color:#8794A8;font-weight:600;text-align:left;padding:6px 8px;border-bottom:1px solid #EDF0F6;white-space:nowrap}
+td{font-size:12px;padding:5px 8px;border-bottom:1px solid #F2F4F9;color:#2A3446}
+tr:last-child td{border-bottom:none}
+.btn{padding:6px 12px;border-radius:7px;font-size:12px;font-weight:600;background:#2F4BC7;color:#fff;border:none}
+.btn.ghost{background:#fff;color:#2F4BC7;border:1px solid #C9D8FB}
+.bar{height:5px;border-radius:3px;background:#EDF0F6;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px;background:#4F7DF3}
+.wrap{padding:0!important}.cap{display:none!important}body{background:#fff}</style></head><body>
+<div class="wrap"><div class="cap"><b>屏 1</b>　热点雷达（首页）—— 一屏看完全网热点，但每一行都带"阶段 + 机会"判断</div>
+<div class="app">
+<div class="side">
+  <div class="logo"><div class="mark">潮</div>
+    <div><div class="nm">潮汐</div><div class="sub">TIDE · 选题决策</div></div></div>
+  <div class="nav"><a class="on" href="#"><span class="ic">◉</span>热点雷达</a><a class="" href="#"><span class="ic">◈</span>事件详情</a><a class="" href="#"><span class="ic">✦</span>选题推荐</a><a class="" href="#"><span class="ic">▤</span>评估看板</a><a class="" href="#"><span class="ic">◍</span>账号管理</a></div>
+  <div class="foot">热点 × 账号 × 时机<br>v0.3 演示版 · 示例数据</div>
+</div><div class="main">
+<div class="top"><div class="h1">热点雷达<span>跨平台事件聚合 · 每 30 分钟更新</span></div>
+    <div class="r"><span class="chip">数据更新 12:00</span>
+    <span class="chip on">抖音 · 微博 · B站</span>
+    <div class="ava">食</div><span>小城食记</span></div></div>
+<div style="display:flex;gap:8px;margin:10px 0 12px">
+  <span class="chip on">全部平台</span><span class="chip">抖音</span><span class="chip">微博</span>
+  <span class="chip">B站</span><span class="chip">快手</span>
+  <span style="width:14px"></span>
+  <span class="chip on">全部领域</span><span class="chip">美食</span><span class="chip">生活</span>
+  <span class="chip">数码</span><span class="chip">剧情</span>
+  <span style="margin-left:auto" class="chip">按机会指数排序 ▾</span>
+</div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;flex:none;align-items:start">
+  <div style="display:flex;flex-direction:column;gap:9px;min-height:0">
+    <div class="sec"><span><i></i>今日事件 · 已聚合成 128 个（原始条目 2,941）</span>
+      <span class="tiny muted">去重率 95.6%</span></div>
+    
+<div class="card" style="display:flex;align-items:center;gap:16px;padding:10px 16px">
+  <div style="font-size:15px;font-weight:800;color:#C3CBDA;width:18px;text-align:center">1</div>
+  <div style="flex:1;min-width:0">
+    <div style="display:flex;align-items:center;gap:8px">
+      <span style="font-size:14.5px;font-weight:600">AI 生成年画 / 赛博春联</span>
+      <span class="badge b-rise">上升期</span>
+    </div>
+    <div style="display:flex;gap:5px;margin-top:6px">
+      <span class="chip">抖音</span><span class="chip">微博</span><span class="chip">B站</span>
+      <span class="tiny muted" style="margin-left:6px">热度 68.2 · 24h +212% · 新增作品 180/24h</span>
+    </div>
+  </div>
+  <div style="text-align:center"><svg width="132" height="38" viewBox="0 0 132 38" style="display:block"><polygon points="2.0,36.0 7.6,35.6 13.1,34.5 18.7,34.3 24.3,33.3 29.8,32.1 35.4,31.8 41.0,29.9 46.5,28.2 52.1,26.3 57.7,26.8 63.2,24.7 68.8,23.9 74.3,19.4 79.9,18.0 85.5,19.1 91.0,12.5 96.6,10.5 102.2,10.1 107.7,8.1 113.3,9.0 118.9,8.0 124.4,2.0 130.0,3.5 130.0,36.0 2,36.0" fill="#4F7DF3" opacity=".10"/><polyline points="2.0,36.0 7.6,35.6 13.1,34.5 18.7,34.3 24.3,33.3 29.8,32.1 35.4,31.8 41.0,29.9 46.5,28.2 52.1,26.3 57.7,26.8 63.2,24.7 68.8,23.9 74.3,19.4 79.9,18.0 85.5,19.1 91.0,12.5 96.6,10.5 102.2,10.1 107.7,8.1 113.3,9.0 118.9,8.0 124.4,2.0 130.0,3.5" fill="none" stroke="#4F7DF3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="tiny muted" style="margin-top:2px">48h 热度</div></div>
+  <div style="width:76px;text-align:center;padding-left:10px;border-left:1px solid #EEF1F7">
+    <div class="mono" style="font-size:19px;font-weight:800;color:#0E7A3E">5.1</div>
+    <div class="tiny muted">机会指数</div>
+  </div>
+  <div><button class="btn ghost">查看</button></div>
+</div>
+<div class="card" style="display:flex;align-items:center;gap:16px;padding:10px 16px">
+  <div style="font-size:15px;font-weight:800;color:#C3CBDA;width:18px;text-align:center">2</div>
+  <div style="flex:1;min-width:0">
+    <div style="display:flex;align-items:center;gap:8px">
+      <span style="font-size:14.5px;font-weight:600">冷空气南下 多地气温断崖式下跌</span>
+      <span class="badge b-rise">上升期</span>
+    </div>
+    <div style="display:flex;gap:5px;margin-top:6px">
+      <span class="chip">微博</span><span class="chip">抖音</span>
+      <span class="tiny muted" style="margin-left:6px">热度 82.4 · 24h +147% · 新增作品 320/24h</span>
+    </div>
+  </div>
+  <div style="text-align:center"><svg width="132" height="38" viewBox="0 0 132 38" style="display:block"><polygon points="2.0,36.0 7.6,35.0 13.1,34.0 18.7,33.7 24.3,32.8 29.8,30.9 35.4,29.9 41.0,27.2 46.5,26.1 52.1,24.9 57.7,23.6 63.2,21.7 68.8,22.2 74.3,19.5 79.9,19.2 85.5,14.1 91.0,16.8 96.6,11.1 102.2,13.8 107.7,8.4 113.3,9.0 118.9,6.9 124.4,2.0 130.0,6.4 130.0,36.0 2,36.0" fill="#4F7DF3" opacity=".10"/><polyline points="2.0,36.0 7.6,35.0 13.1,34.0 18.7,33.7 24.3,32.8 29.8,30.9 35.4,29.9 41.0,27.2 46.5,26.1 52.1,24.9 57.7,23.6 63.2,21.7 68.8,22.2 74.3,19.5 79.9,19.2 85.5,14.1 91.0,16.8 96.6,11.1 102.2,13.8 107.7,8.4 113.3,9.0 118.9,6.9 124.4,2.0 130.0,6.4" fill="none" stroke="#4F7DF3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="tiny muted" style="margin-top:2px">48h 热度</div></div>
+  <div style="width:76px;text-align:center;padding-left:10px;border-left:1px solid #EEF1F7">
+    <div class="mono" style="font-size:19px;font-weight:800;color:#0E7A3E">3.7</div>
+    <div class="tiny muted">机会指数</div>
+  </div>
+  <div><button class="btn ghost">查看</button></div>
+</div>
+<div class="card" style="display:flex;align-items:center;gap:16px;padding:10px 16px">
+  <div style="font-size:15px;font-weight:800;color:#C3CBDA;width:18px;text-align:center">3</div>
+  <div style="flex:1;min-width:0">
+    <div style="display:flex;align-items:center;gap:8px">
+      <span style="font-size:14.5px;font-weight:600">大学生返乡行李收纳</span>
+      <span class="badge b-lurk">潜伏期</span>
+    </div>
+    <div style="display:flex;gap:5px;margin-top:6px">
+      <span class="chip">抖音</span><span class="chip">B站</span>
+      <span class="tiny muted" style="margin-left:6px">热度 21.6 · 24h +38% · 新增作品 46/24h</span>
+    </div>
+  </div>
+  <div style="text-align:center"><svg width="132" height="38" viewBox="0 0 132 38" style="display:block"><polygon points="2.0,36.0 7.6,35.2 13.1,34.9 18.7,34.2 24.3,34.8 29.8,34.1 35.4,33.5 41.0,32.5 46.5,30.3 52.1,30.8 57.7,28.5 63.2,28.1 68.8,26.5 74.3,24.5 79.9,21.3 85.5,20.5 91.0,21.5 96.6,18.4 102.2,17.2 107.7,10.9 113.3,9.0 118.9,6.6 124.4,4.0 130.0,2.0 130.0,36.0 2,36.0" fill="#4F7DF3" opacity=".10"/><polyline points="2.0,36.0 7.6,35.2 13.1,34.9 18.7,34.2 24.3,34.8 29.8,34.1 35.4,33.5 41.0,32.5 46.5,30.3 52.1,30.8 57.7,28.5 63.2,28.1 68.8,26.5 74.3,24.5 79.9,21.3 85.5,20.5 91.0,21.5 96.6,18.4 102.2,17.2 107.7,10.9 113.3,9.0 118.9,6.6 124.4,4.0 130.0,2.0" fill="none" stroke="#4F7DF3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="tiny muted" style="margin-top:2px">48h 热度</div></div>
+  <div style="width:76px;text-align:center;padding-left:10px;border-left:1px solid #EEF1F7">
+    <div class="mono" style="font-size:19px;font-weight:800;color:#0E7A3E">4.2</div>
+    <div class="tiny muted">机会指数</div>
+  </div>
+  <div><button class="btn ghost">查看</button></div>
+</div>
+<div class="card" style="display:flex;align-items:center;gap:16px;padding:10px 16px">
+  <div style="font-size:15px;font-weight:800;color:#C3CBDA;width:18px;text-align:center">4</div>
+  <div style="flex:1;min-width:0">
+    <div style="display:flex;align-items:center;gap:8px">
+      <span style="font-size:14.5px;font-weight:600">某综艺名场面模仿挑战</span>
+      <span class="badge b-burst">爆发期</span>
+    </div>
+    <div style="display:flex;gap:5px;margin-top:6px">
+      <span class="chip">抖音</span><span class="chip">微博</span><span class="chip">B站</span>
+      <span class="tiny muted" style="margin-left:6px">热度 96.1 · 24h +31% · 新增作品 4200/24h</span>
+    </div>
+  </div>
+  <div style="text-align:center"><svg width="132" height="38" viewBox="0 0 132 38" style="display:block"><polygon points="2.0,36.0 7.6,29.3 13.1,27.0 18.7,23.6 24.3,25.0 29.8,23.6 35.4,19.5 41.0,18.5 46.5,19.4 52.1,15.8 57.7,16.5 63.2,12.7 68.8,16.3 74.3,14.5 79.9,8.5 85.5,11.6 91.0,11.4 96.6,6.2 102.2,6.6 107.7,9.7 113.3,5.5 118.9,3.6 124.4,7.2 130.0,2.0 130.0,36.0 2,36.0" fill="#4F7DF3" opacity=".10"/><polyline points="2.0,36.0 7.6,29.3 13.1,27.0 18.7,23.6 24.3,25.0 29.8,23.6 35.4,19.5 41.0,18.5 46.5,19.4 52.1,15.8 57.7,16.5 63.2,12.7 68.8,16.3 74.3,14.5 79.9,8.5 85.5,11.6 91.0,11.4 96.6,6.2 102.2,6.6 107.7,9.7 113.3,5.5 118.9,3.6 124.4,7.2 130.0,2.0" fill="none" stroke="#4F7DF3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="tiny muted" style="margin-top:2px">48h 热度</div></div>
+  <div style="width:76px;text-align:center;padding-left:10px;border-left:1px solid #EEF1F7">
+    <div class="mono" style="font-size:19px;font-weight:800;color:#B91C1C">0.8</div>
+    <div class="tiny muted">机会指数</div>
+  </div>
+  <div><button class="btn ghost">查看</button></div>
+</div>
+<div class="card" style="display:flex;align-items:center;gap:16px;padding:10px 16px">
+  <div style="font-size:15px;font-weight:800;color:#C3CBDA;width:18px;text-align:center">5</div>
+  <div style="flex:1;min-width:0">
+    <div style="display:flex;align-items:center;gap:8px">
+      <span style="font-size:14.5px;font-weight:600">菜市场文学：把日子写成诗</span>
+      <span class="badge b-long">长尾期</span>
+    </div>
+    <div style="display:flex;gap:5px;margin-top:6px">
+      <span class="chip">微博</span><span class="chip">B站</span>
+      <span class="tiny muted" style="margin-left:6px">热度 34.9 · 24h -8% · 新增作品 210/24h</span>
+    </div>
+  </div>
+  <div style="text-align:center"><svg width="132" height="38" viewBox="0 0 132 38" style="display:block"><polygon points="2.0,36.0 7.6,31.6 13.1,26.0 18.7,26.3 24.3,20.5 29.8,23.7 35.4,17.7 41.0,17.3 46.5,14.9 52.1,12.8 57.7,16.4 63.2,14.7 68.8,11.2 74.3,13.2 79.9,12.4 85.5,11.7 91.0,6.1 96.6,5.1 102.2,4.8 107.7,8.6 113.3,2.0 118.9,4.6 124.4,6.3 130.0,3.6 130.0,36.0 2,36.0" fill="#4F7DF3" opacity=".10"/><polyline points="2.0,36.0 7.6,31.6 13.1,26.0 18.7,26.3 24.3,20.5 29.8,23.7 35.4,17.7 41.0,17.3 46.5,14.9 52.1,12.8 57.7,16.4 63.2,14.7 68.8,11.2 74.3,13.2 79.9,12.4 85.5,11.7 91.0,6.1 96.6,5.1 102.2,4.8 107.7,8.6 113.3,2.0 118.9,4.6 124.4,6.3 130.0,3.6" fill="none" stroke="#4F7DF3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="tiny muted" style="margin-top:2px">48h 热度</div></div>
+  <div style="width:76px;text-align:center;padding-left:10px;border-left:1px solid #EEF1F7">
+    <div class="mono" style="font-size:19px;font-weight:800;color:#B45309">1.4</div>
+    <div class="tiny muted">机会指数</div>
+  </div>
+  <div><button class="btn ghost">查看</button></div>
+</div>
+<div class="card" style="display:flex;align-items:center;gap:16px;padding:10px 16px">
+  <div style="font-size:15px;font-weight:800;color:#C3CBDA;width:18px;text-align:center">6</div>
+  <div style="flex:1;min-width:0">
+    <div style="display:flex;align-items:center;gap:8px">
+      <span style="font-size:14.5px;font-weight:600">春节档电影预售开启</span>
+      <span class="badge b-lurk">潜伏期</span>
+    </div>
+    <div style="display:flex;gap:5px;margin-top:6px">
+      <span class="chip">微博</span><span class="chip">抖音</span>
+      <span class="tiny muted" style="margin-left:6px">热度 44.1 · 24h +52% · 新增作品 92/24h</span>
+    </div>
+  </div>
+  <div style="text-align:center"><svg width="132" height="38" viewBox="0 0 132 38" style="display:block"><polygon points="2.0,36.0 7.6,35.6 13.1,35.2 18.7,34.5 24.3,33.8 29.8,32.4 35.4,32.3 41.0,30.2 46.5,30.7 52.1,28.6 57.7,27.1 63.2,26.3 68.8,22.4 74.3,22.5 79.9,18.5 85.5,15.7 91.0,17.5 96.6,11.8 102.2,10.1 107.7,8.8 113.3,11.1 118.9,5.7 124.4,2.0 130.0,2.4 130.0,36.0 2,36.0" fill="#4F7DF3" opacity=".10"/><polyline points="2.0,36.0 7.6,35.6 13.1,35.2 18.7,34.5 24.3,33.8 29.8,32.4 35.4,32.3 41.0,30.2 46.5,30.7 52.1,28.6 57.7,27.1 63.2,26.3 68.8,22.4 74.3,22.5 79.9,18.5 85.5,15.7 91.0,17.5 96.6,11.8 102.2,10.1 107.7,8.8 113.3,11.1 118.9,5.7 124.4,2.0 130.0,2.4" fill="none" stroke="#4F7DF3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="tiny muted" style="margin-top:2px">48h 热度</div></div>
+  <div style="width:76px;text-align:center;padding-left:10px;border-left:1px solid #EEF1F7">
+    <div class="mono" style="font-size:19px;font-weight:800;color:#0E7A3E">3.3</div>
+    <div class="tiny muted">机会指数</div>
+  </div>
+  <div><button class="btn ghost">查看</button></div>
+</div>
+<div class="card" style="display:flex;align-items:center;gap:16px;padding:10px 16px">
+  <div style="font-size:15px;font-weight:800;color:#C3CBDA;width:18px;text-align:center">7</div>
+  <div style="flex:1;min-width:0">
+    <div style="display:flex;align-items:center;gap:8px">
+      <span style="font-size:14.5px;font-weight:600">跨年烟花 去哪儿看</span>
+      <span class="badge b-burst">爆发期</span>
+    </div>
+    <div style="display:flex;gap:5px;margin-top:6px">
+      <span class="chip">抖音</span><span class="chip">B站</span>
+      <span class="tiny muted" style="margin-left:6px">热度 91.3 · 24h +18% · 新增作品 3100/24h</span>
+    </div>
+  </div>
+  <div style="text-align:center"><svg width="132" height="38" viewBox="0 0 132 38" style="display:block"><polygon points="2.0,36.0 7.6,31.3 13.1,28.2 18.7,29.0 24.3,25.1 29.8,23.6 35.4,22.2 41.0,23.8 46.5,23.0 52.1,19.6 57.7,15.9 63.2,17.9 68.8,15.0 74.3,15.1 79.9,10.0 85.5,8.0 91.0,11.1 96.6,5.2 102.2,11.8 107.7,4.4 113.3,2.7 118.9,8.1 124.4,2.0 130.0,2.3 130.0,36.0 2,36.0" fill="#4F7DF3" opacity=".10"/><polyline points="2.0,36.0 7.6,31.3 13.1,28.2 18.7,29.0 24.3,25.1 29.8,23.6 35.4,22.2 41.0,23.8 46.5,23.0 52.1,19.6 57.7,15.9 63.2,17.9 68.8,15.0 74.3,15.1 79.9,10.0 85.5,8.0 91.0,11.1 96.6,5.2 102.2,11.8 107.7,4.4 113.3,2.7 118.9,8.1 124.4,2.0 130.0,2.3" fill="none" stroke="#4F7DF3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="tiny muted" style="margin-top:2px">48h 热度</div></div>
+  <div style="width:76px;text-align:center;padding-left:10px;border-left:1px solid #EEF1F7">
+    <div class="mono" style="font-size:19px;font-weight:800;color:#B91C1C">0.6</div>
+    <div class="tiny muted">机会指数</div>
+  </div>
+  <div><button class="btn ghost">查看</button></div>
+</div>
+<div class="card" style="display:flex;align-items:center;gap:16px;padding:10px 16px">
+  <div style="font-size:15px;font-weight:800;color:#C3CBDA;width:18px;text-align:center">8</div>
+  <div style="flex:1;min-width:0">
+    <div style="display:flex;align-items:center;gap:8px">
+      <span style="font-size:14.5px;font-weight:600">南方小土豆 哈尔滨</span>
+      <span class="badge b-long">长尾期</span>
+    </div>
+    <div style="display:flex;gap:5px;margin-top:6px">
+      <span class="chip">微博</span>
+      <span class="tiny muted" style="margin-left:6px">热度 38.7 · 24h -12% · 新增作品 160/24h</span>
+    </div>
+  </div>
+  <div style="text-align:center"><svg width="132" height="38" viewBox="0 0 132 38" style="display:block"><polygon points="2.0,36.0 7.6,26.0 13.1,24.5 18.7,23.2 24.3,20.2 29.8,18.8 35.4,17.6 41.0,16.6 46.5,16.7 52.1,15.9 57.7,12.2 63.2,13.7 68.8,10.6 74.3,9.0 79.9,7.7 85.5,6.4 91.0,10.8 96.6,10.2 102.2,5.8 107.7,6.4 113.3,8.7 118.9,4.4 124.4,2.3 130.0,2.0 130.0,36.0 2,36.0" fill="#4F7DF3" opacity=".10"/><polyline points="2.0,36.0 7.6,26.0 13.1,24.5 18.7,23.2 24.3,20.2 29.8,18.8 35.4,17.6 41.0,16.6 46.5,16.7 52.1,15.9 57.7,12.2 63.2,13.7 68.8,10.6 74.3,9.0 79.9,7.7 85.5,6.4 91.0,10.8 96.6,10.2 102.2,5.8 107.7,6.4 113.3,8.7 118.9,4.4 124.4,2.3 130.0,2.0" fill="none" stroke="#4F7DF3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="tiny muted" style="margin-top:2px">48h 热度</div></div>
+  <div style="width:76px;text-align:center;padding-left:10px;border-left:1px solid #EEF1F7">
+    <div class="mono" style="font-size:19px;font-weight:800;color:#B45309">1.2</div>
+    <div class="tiny muted">机会指数</div>
+  </div>
+  <div><button class="btn ghost">查看</button></div>
+</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="card" style="padding:14px">
+      <div class="sec"><span><i></i>生命周期分布</span></div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:9px">
+        <span style="width:42px;font-size:11.5px;color:#5B6779">潜伏</span>
+        <div class="bar" style="flex:1"><i style="width:18%;background:#9AA6B8"></i></div>
+        <span class="mono tiny" style="width:26px;text-align:right;color:#7A879C">23</span></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:9px">
+        <span style="width:42px;font-size:11.5px;color:#5B6779">上升</span>
+        <div class="bar" style="flex:1"><i style="width:46%;background:#34A853"></i></div>
+        <span class="mono tiny" style="width:26px;text-align:right;color:#7A879C">59</span></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:9px">
+        <span style="width:42px;font-size:11.5px;color:#5B6779">爆发</span>
+        <div class="bar" style="flex:1"><i style="width:21%;background:#E8833A"></i></div>
+        <span class="mono tiny" style="width:26px;text-align:right;color:#7A879C">27</span></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:9px">
+        <span style="width:42px;font-size:11.5px;color:#5B6779">衰退</span>
+        <div class="bar" style="flex:1"><i style="width:9%;background:#DC5B5B"></i></div>
+        <span class="mono tiny" style="width:26px;text-align:right;color:#7A879C">12</span></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:9px">
+        <span style="width:42px;font-size:11.5px;color:#5B6779">长尾</span>
+        <div class="bar" style="flex:1"><i style="width:6%;background:#8B6FD4"></i></div>
+        <span class="mono tiny" style="width:26px;text-align:right;color:#7A879C">7</span></div>
+    </div>
+    <div class="card" style="padding:14px;flex:1">
+      <div class="sec"><span><i></i>今日最该埋伏的 3 个</span></div>
+      <div class="tiny muted" style="margin-bottom:10px">规则：上升期或潜伏期 且 机会指数 &gt; 3 且 头部集中度 &lt; 0.35</div>
+      <div style="padding:9px 0;border-bottom:1px dashed #EDF0F6">
+        <div style="font-size:12.5px;font-weight:600;line-height:1.4">AI 生成年画 / 赛博春联</div>
+        <div class="tiny muted" style="margin-top:3px">机会 5.1 · 供给仅 180 条/24h</div></div><div style="padding:9px 0;border-bottom:1px dashed #EDF0F6">
+        <div style="font-size:12.5px;font-weight:600;line-height:1.4">大学生返乡行李收纳</div>
+        <div class="tiny muted" style="margin-top:3px">机会 4.2 · 处于潜伏，尚未起量</div></div><div style="padding:9px 0;border-bottom:1px dashed #EDF0F6">
+        <div style="font-size:12.5px;font-weight:600;line-height:1.4">冷空气 × 本地热汤</div>
+        <div class="tiny muted" style="margin-top:3px">机会 3.7 · 头部集中度 0.18</div></div>
+      <div class="tiny muted" style="margin-top:10px;line-height:1.6">
+        这三条在热榜上排第 3、第 11、第 2——<br>但按"能不能做"排序，它们是第 1。</div>
+      <div style="padding-top:14px;border-top:1px dashed #EEF1F7;margin-top:18px">
+        <div class="sec" style="margin-bottom:8px"><span><i></i>采集健康度</span><span class="tiny muted">近 1 小时</span></div>
+        <div style="display:flex;align-items:center;gap:7px;padding:4px 0" class="tiny"><span style="width:6px;height:6px;border-radius:50%;background:#34A853;flex:0 0 6px"></span><span style="width:52px">微博</span><span class="muted" style="flex:1">正常 · 12:00</span><span class="mono muted">0.4s</span></div><div style="display:flex;align-items:center;gap:7px;padding:4px 0" class="tiny"><span style="width:6px;height:6px;border-radius:50%;background:#E8833A;flex:0 0 6px"></span><span style="width:52px">抖音</span><span class="muted" style="flex:1">限流重试 2 次</span><span class="mono muted">3.1s</span></div><div style="display:flex;align-items:center;gap:7px;padding:4px 0" class="tiny"><span style="width:6px;height:6px;border-radius:50%;background:#34A853;flex:0 0 6px"></span><span style="width:52px">B站</span><span class="muted" style="flex:1">正常 · 12:00</span><span class="mono muted">0.9s</span></div><div style="display:flex;align-items:center;gap:7px;padding:4px 0" class="tiny"><span style="width:6px;height:6px;border-radius:50%;background:#C3CBDA;flex:0 0 6px"></span><span style="width:52px">快手</span><span class="muted" style="flex:1">未启用</span><span class="mono muted">—</span></div>
+        <div class="tiny muted" style="margin-top:8px;line-height:1.55">单平台失败不影响其它平台；每次抓取留原始快照，可回放。</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="tiny muted" style="margin-top:8px">示例数据，仅作界面示意</div>
+</div></div></div></body></html>

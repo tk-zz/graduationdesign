@@ -1,0 +1,27 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: tide-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: tide
+      MYSQL_USER: tide
+      MYSQL_PASSWORD: tide
+      TZ: Asia/Shanghai
+    ports:
+      - "3306:3306"
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - tide_mysql_data:/var/lib/mysql
+
+  redis:
+    image: redis:7-alpine
+    container_name: tide-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - tide_redis_data:/data
+
+volumes:
+  tide_mysql_data:
+  tide_redis_data:

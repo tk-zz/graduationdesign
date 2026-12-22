@@ -1,0 +1,276 @@
+[
+  {
+    "id": 1,
+    "name": "AI 生成年画 / 赛博春联",
+    "summary": null,
+    "phase": "上升",
+    "keywords": [
+      "AI",
+      "生成年画",
+      "赛博春联"
+    ],
+    "platforms": [
+      "weibo"
+    ],
+    "first_seen_at": "2026-12-20T07:07:46.429798",
+    "last_seen_at": "2026-12-22T06:07:46.429798",
+    "metric": {
+      "ts": "2026-12-22T07:00:00",
+      "heat": 91533.3,
+      "heat_growth_24h": 0.46687980769230775,
+      "acceleration": 0.46687980769230775,
+      "supply_24h": 3,
+      "supply_growth": 0.5,
+      "head_concentration": null,
+      "boi": 0.4889599358974359
+    }
+  },
+  {
+    "id": 2,
+    "name": "冷空气南下 多地气温断崖式下跌",
+    "summary": null,
+    "phase": "上升",
+    "keywords": [
+      "冷空气南下",
+      "多地气温断崖式下跌"
+    ],
+    "platforms": [
+      "weibo"
+    ],
+    "first_seen_at": "2026-12-20T07:07:46.429798",
+    "last_seen_at": "2026-12-22T06:07:46.429798",
+    "metric": {
+      "ts": "2026-12-22T07:00:00",
+      "heat": 200028.8,
+      "heat_growth_24h": 0.4059801785337737,
+      "acceleration": 0.4059801785337737,
+      "supply_24h": 3,
+      "supply_growth": 0.5,
+      "head_concentration": null,
+      "boi": 0.46866005951125794
+    }
+  },
+  {
+    "id": 9,
+    "name": "哈尔滨 铁锅炖 排队",
+    "summary": null,
+    "phase": "上升",
+    "keywords": [
+      "哈尔滨",
+      "铁锅炖",
+      "排队"
+    ],
+    "platforms": [
+      "weibo"
+    ],
+    "first_seen_at": "2026-12-20T07:07:46.429798",
+    "last_seen_at": "2026-12-22T06:07:46.429798",
+    "metric": {
+      "ts": "2026-12-22T07:00:00",
+      "heat": 56437.5,
+      "heat_growth_24h": 0.2974137931034483,
+      "acceleration": 0.2974137931034483,
+      "supply_24h": 3,
+      "supply_growth": 0.5,
+      "head_concentration": null,
+      "boi": 0.43247126436781613
+    }
+  },
+  {
+    "id": 11,
+    "name": "路边摊 炒面 年味",
+    "summary": null,
+    "phase": "上升",
+    "keywords": [
+      "路边摊",
+      "炒面",
+      "年味"
+    ],
+    "platforms": [
+      "weibo"
+    ],
+    "first_seen_at": "2026-12-20T07:07:46.429798",
+    "last_seen_at": "2026-12-22T06:07:46.429798",
+    "metric": {
+      "ts": "2026-12-22T07:00:00",
+      "heat": 40450.0,
+      "heat_growth_24h": 0.24845679012345678,
+      "acceleration": 0.24845679012345678,
+      "supply_24h": 3,
+      "supply_growth": 0.5,
+      "head_concentration": null,
+      "boi": 0.41615226337448563
+    }
+  },
+  {
+    "id": 10,
+    "name": "小城早餐店 排队两小时",
+    "summary": null,
+    "phase": "上升",
+    "keywords": [
+      "小城早餐店",
+      "排队两小时"
+    ],
+    "platforms": [
+      "weibo"
+    ],
+    "first_seen_at": "2026-12-20T07:07:46.429798",
+    "last_seen_at": "2026-12-22T06:07:46.429798",
+    "metric": {
+      "ts": "2026-12-22T07:00:00",
+      "heat": 41784.2,
+      "heat_growth_24h": 0.2267821491485613,
+      "acceleration": 0.2267821491485613,
+      "supply_24h": 3,
+      "supply_growth": 0.5,
+      "head_concentration": null,
+      "boi": 0.4089273830495204
+    }
+  },
+  {
+    "id": 6,
+    "name": "春节档电影预售开启",
+    "summary": null,
+    "phase": "上升",
+    "keywords": [
+      "春节档电影预售开启"
+    ],
+    "platforms": [
+      "weibo"
+    ],
+    "first_seen_at": "2026-12-20T07:07:46.429798",
+    "last_seen_at": "2026-12-22T06:07:46.429798",
+    "metric": {
+      "ts": "2026-12-22T07:00:00",
+      "heat": 30183.3,
+      "heat_growth_24h": 0.19774999999999998,
+      "acceleration": 0.19774999999999998,
+      "supply_24h": 3,
+      "supply_growth": 0.5,
+      "head_concentration": null,
+      "boi": 0.39925000000000005
+    }
+  },
+  {
+    "id": 3,
+    "name": "大学生返乡行李收纳",
+    "summary": null,
+    "phase": "上升",
+    "keywords": [
+      "大学生返乡行李收纳"
+    ],
+    "platforms": [
+      "weibo"
+    ],
+    "first_seen_at": "2026-12-20T07:07:46.429798",
+    "last_seen_at": "2026-12-22T06:07:46.429798",
+    "metric": {
+      "ts": "2026-12-22T07:00:00",
+      "heat": 16465.0,
+      "heat_growth_24h": 0.15301120448179273,
+      "acceleration": 0.15301120448179273,
+      "supply_24h": 3,
+      "supply_growth": 0.5,
+      "head_concentration": null,
+      "boi": 0.38433706816059754
+    }
+  },
+  {
+    "id": 4,
+    "name": "某综艺名场面模仿挑战",
+    "summary": null,
+    "phase": "长尾",
+    "keywords": [
+      "某综艺名场面模仿挑战"
+    ],
+    "platforms": [
+      "weibo"
+    ],
+    "first_seen_at": "2026-12-20T07:07:46.429798",
+    "last_seen_at": "2026-12-22T06:07:46.429798",
+    "metric": {
+      "ts": "2026-12-22T07:00:00",
+      "heat": 39106.2,
+      "heat_growth_24h": 0.12860606060606053,
+      "acceleration": 0.12860606060606053,
+      "supply_24h": 3,
+      "supply_growth": 0.5,
+      "head_concentration": null,
+      "boi": 0.3762020202020202
+    }
+  },
+  {
+    "id": 7,
+    "name": "跨年烟花 去哪儿看",
+    "summary": null,
+    "phase": "长尾",
+    "keywords": [
+      "跨年烟花",
+      "去哪儿看"
+    ],
+    "platforms": [
+      "weibo"
+    ],
+    "first_seen_at": "2026-12-20T07:07:46.429798",
+    "last_seen_at": "2026-12-22T06:07:46.429798",
+    "metric": {
+      "ts": "2026-12-22T07:00:00",
+      "heat": 47050.0,
+      "heat_growth_24h": 0.07912844036697247,
+      "acceleration": 0.07912844036697247,
+      "supply_24h": 3,
+      "supply_growth": 0.5,
+      "head_concentration": null,
+      "boi": 0.3597094801223242
+    }
+  },
+  {
+    "id": 5,
+    "name": "菜市场文学：把日子写成诗",
+    "summary": null,
+    "phase": "长尾",
+    "keywords": [
+      "菜市场文学：把日子写成诗"
+    ],
+    "platforms": [
+      "weibo"
+    ],
+    "first_seen_at": "2026-12-20T07:07:46.429798",
+    "last_seen_at": "2026-12-22T06:07:46.429798",
+    "metric": {
+      "ts": "2026-12-22T07:00:00",
+      "heat": 14100.0,
+      "heat_growth_24h": -0.04081632653061224,
+      "acceleration": -0.04081632653061224,
+      "supply_24h": 3,
+      "supply_growth": 0.5,
+      "head_concentration": null,
+      "boi": 0.31972789115646255
+    }
+  },
+  {
+    "id": 8,
+    "name": "南方小土豆 哈尔滨",
+    "summary": null,
+    "phase": "长尾",
+    "keywords": [
+      "南方小土豆",
+      "哈尔滨"
+    ],
+    "platforms": [
+      "weibo"
+    ],
+    "first_seen_at": "2026-12-20T07:07:46.429798",
+    "last_seen_at": "2026-12-22T06:07:46.429798",
+    "metric": {
+      "ts": "2026-12-22T07:00:00",
+      "heat": 16380.0,
+      "heat_growth_24h": -0.061855670103092786,
+      "acceleration": -0.061855670103092786,
+      "supply_24h": 3,
+      "supply_growth": 0.5,
+      "head_concentration": null,
+      "boi": 0.3127147766323024
+    }
+  }
+]

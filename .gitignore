@@ -1,0 +1,31 @@
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+
+# 本地配置与运行数据（不入库）
+.env
+backend/.env
+backend/data/
+backend/logs/
+*.log
+*.db
+*.sqlite3
+
+# 设计阶段的临时/私人文件
+work/chrome-profile/
+work/shenbao.docx
+work/t.html
+work/t.png
+work/shot/s2dbg.html
+work/patch*.py
