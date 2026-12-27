@@ -14,11 +14,15 @@ class Settings(BaseSettings):
 
     collect_interval_minutes: int = 30
     scheduler_enabled: bool = True
-    platform_enabled: str = "weibo"
+    platform_enabled: str = "weibo,bilibili"
 
     llm_api_key: str = ""
     llm_base_url: str = "https://api.deepseek.com"
     llm_model: str = "deepseek-chat"
+
+    @property
+    def enabled_platforms(self) -> list[str]:
+        return [p.strip() for p in self.platform_enabled.split(",") if p.strip()]
 
 
 @lru_cache

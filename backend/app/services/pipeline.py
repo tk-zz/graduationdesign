@@ -4,15 +4,15 @@ from datetime import datetime, timedelta
 from sqlalchemy import select
 
 from app.models import CollectLog, RawItem
+from app.services.collector import get_collector
 from app.services.collector.base import BaseCollector
-from app.services.collector.weibo import WeiboHotCollector
 from app.services.event.cluster import eventize
 from app.services.metric.compute import compute_metrics
 
 
 def collect(db, collector: BaseCollector | None = None) -> int:
     """采一次数据，10 分钟内同平台同名条目视为重复，返回新增条数。"""
-    collector = collector or WeiboHotCollector()
+    collector = collector or get_collector("weibo")
     now = datetime.utcnow()
     existing = {
         (r.platform, r.title)
@@ -43,7 +43,7 @@ def collect(db, collector: BaseCollector | None = None) -> int:
 
 def run_pipeline(db, collector: BaseCollector | None = None) -> dict:
     """跑一次完整管线，并把这次运行记进 collect_log。"""
-    collector = collector or WeiboHotCollector()
+    collector = collector or get_collector("weibo")
     platform = collector.platform
     started = time.perf_counter()
     raw_items = new_events = metrics = 0

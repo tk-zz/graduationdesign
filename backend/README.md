@@ -2,6 +2,8 @@
 
 短视频热点选题推荐系统 后端骨架（FastAPI + SQLAlchemy）。
 
+> Windows PowerShell 下，把 `python3` 换成 `python`，把 `source .venv/bin/activate` 换成 `.\.venv\Scripts\Activate.ps1`，其余命令相同。
+
 ## 启动
 
 ```bash
@@ -26,27 +28,24 @@ uvicorn app.main:app --reload --port 8000
                              账号画像 → 排序打分(scoring) → LLM 生成(generate)
 ```
 
+当前采集器：微博热搜、B站热搜（公开接口）和 Mock 演示数据。
+
 一键触发采集（开发用 mock 数据，不依赖外网）：
 
 ```bash
 curl -X POST "http://127.0.0.1:8000/api/pipeline/run?platform=mock"
 curl -X POST "http://127.0.0.1:8000/api/pipeline/run?platform=weibo"
+curl -X POST "http://127.0.0.1:8000/api/pipeline/run?platform=bilibili"
 ```
 
 不启动服务、直接命令行采一次（会写 `collect_log`）：
 
 ```bash
 SCHEDULER_ENABLED=false .venv/bin/python scripts/collect_once.py --platform weibo
+SCHEDULER_ENABLED=false .venv/bin/python scripts/collect_once.py --platform bilibili
 ```
 
-定时采集（每 30 分钟，日志追加到 `logs/collector.log`）：
-
-```bash
-mkdir -p logs
-*/30 * * * * cd /Volumes/projects/毕设文件夹/backend && SCHEDULER_ENABLED=false .venv/bin/python scripts/collect_once.py --platform weibo >> logs/collector.log 2>&1
-```
-
-或者直接用服务内置调度器：启动时 `SCHEDULER_ENABLED=true`（此时 `collect_interval_minutes` 默认 30）。两者选其一即可，别同时开。
+定时采集由服务内置的 APScheduler 负责：启动时 `SCHEDULER_ENABLED=true`（默认），每 `COLLECT_INTERVAL_MINUTES` 分钟依次采集 `PLATFORM_ENABLED` 中的平台（默认 `weibo,bilibili`）。不要同时再配置系统 cron，否则会重复采集。
 
 每次采集的运行记录（条数、耗时、是否失败）在 `collect_log` 表，接口：`GET /api/pipeline/logs?limit=20`。
 
@@ -55,7 +54,7 @@ mkdir -p logs
 | 方法 | 路径 | 说明 |
 |---|---|---|
 | GET | /api/health | 健康检查 |
-| POST | /api/pipeline/run?platform=weibo\|mock | 跑一次采集→事件→指标 |
+| POST | /api/pipeline/run?platform=weibo\|bilibili\|mock | 跑一次采集→事件→指标 |
 | GET | /api/pipeline/logs | 采集运行日志（最近 N 次） |
 | GET | /api/stats | 数据看板统计（原始条目/事件/平台/每日采集量/最近采集时间） |
 | GET | /dashboard | 采集数据看板页面 |
@@ -70,6 +69,16 @@ mkdir -p logs
 
 接口响应示例见 `docs/api-examples/`（由 `scripts/dump_api_examples.py` 生成）。
 
+## 供给侧数据探测
+
+`scripts/probe_supply.py` 会取当前事件，调用 B 站公开搜索接口，统计最近 24 小时的采样作品数、作者作品份额 HHI 和头部作者占比，用于验证“新增作品数 / 头部集中度”是否可从公开数据中得到：
+
+```bash
+python scripts/probe_supply.py --limit 3 --pages 2
+```
+
+该脚本只读数据库、不写数据库，也不改变现有 BOI 口径。B 站搜索结果按相关度返回，目前是采样口径，不是平台全量新增作品数；正式接入指标前需要确认口径。
+
 ## 测试
 
 ```bash
@@ -79,5 +88,5 @@ pytest -q
 ## 说明
 
 - 第一版事件聚合用字符二元组相似度，后续可换成 embedding 聚类，`eventize()` 接口不变。
-- 指标里的 `head_concentration` 暂为 `None`（缺创作者粒度数据），BOI 里按 0.5 占位，后续补齐。
+- 指标里的 `head_concentration` 暂为 `None`（缺创作者粒度数据），BOI 里按 0.5 占位；`scripts/probe_supply.py` 已能采样 B 站作品与作者，待口径确认后再接入指标。
 - 不配置 `LLM_API_KEY` 时，方案生成返回模板占位（model = `stub-template`），接口结构不变。

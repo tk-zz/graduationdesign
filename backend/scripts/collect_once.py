@@ -1,8 +1,9 @@
 """独立采集入口：不启动 FastAPI 也能跑一次「采集 → 事件 → 指标」，并记录日志。
 
 用法：
-    python scripts/collect_once.py                 # 默认抓微博
-    python scripts/collect_once.py --platform mock # 用演示数据跑通流程
+    python scripts/collect_once.py                    # 默认抓微博
+    python scripts/collect_once.py --platform bilibili # 抓 B 站热搜
+    python scripts/collect_once.py --platform mock    # 用演示数据跑通流程
 """
 
 import argparse
@@ -14,18 +15,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app.db.base import Base  # noqa: E402
 from app.db.session import SessionLocal, engine  # noqa: E402
-from app.services.collector.mock import MockCollector  # noqa: E402
-from app.services.collector.weibo import WeiboHotCollector  # noqa: E402
+from app.services.collector import SUPPORTED_PLATFORMS, get_collector  # noqa: E402
 from app.services.pipeline import run_pipeline  # noqa: E402
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="采集一次热搜并计算指标")
-    parser.add_argument("--platform", default="weibo", choices=["weibo", "mock"])
+    parser.add_argument("--platform", default="weibo", choices=list(SUPPORTED_PLATFORMS))
     args = parser.parse_args()
 
     Base.metadata.create_all(engine)
-    collector = MockCollector() if args.platform == "mock" else WeiboHotCollector()
+    collector = get_collector(args.platform)
 
     with SessionLocal() as db:
         result = run_pipeline(db, collector)

@@ -7,10 +7,16 @@ _scheduler: BackgroundScheduler | None = None
 
 def _collect_job() -> None:
     from app.db.session import SessionLocal
+    from app.services.collector import get_collector
     from app.services.pipeline import run_pipeline
 
-    with SessionLocal() as db:
-        run_pipeline(db)
+    for platform in get_settings().enabled_platforms:
+        try:
+            collector = get_collector(platform)
+        except ValueError:
+            continue
+        with SessionLocal() as db:
+            run_pipeline(db, collector)
 
 
 def start_scheduler() -> None:

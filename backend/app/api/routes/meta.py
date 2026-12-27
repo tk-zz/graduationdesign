@@ -1,11 +1,10 @@
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.db.session import get_db
 from app.models import CollectLog
-from app.services.collector.mock import MockCollector
-from app.services.collector.weibo import WeiboHotCollector
+from app.services.collector import SUPPORTED_PLATFORMS, get_collector
 from app.services.pipeline import run_pipeline
 
 router = APIRouter(prefix="/api", tags=["meta"])
@@ -18,11 +17,13 @@ def health() -> dict:
 
 @router.post("/pipeline/run")
 def run(
-    platform: str = Query("weibo", description="weibo | mock"),
+    platform: str = Query("weibo", description="weibo | bilibili | mock"),
     db: Session = Depends(get_db),
 ) -> dict:
-    collector = MockCollector() if platform == "mock" else WeiboHotCollector()
-    return run_pipeline(db, collector)
+    platform = platform.strip().lower()
+    if platform not in SUPPORTED_PLATFORMS:
+        raise HTTPException(status_code=400, detail=f"unsupported platform: {platform}")
+    return run_pipeline(db, get_collector(platform))
 
 
 @router.get("/pipeline/logs")

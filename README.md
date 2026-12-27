@@ -14,13 +14,14 @@
 - [x] 需求梳理与总体方案（见 `毕设目标澄清与初步工作方向.md`、`项目架构说明.md`）
 - [x] 前端界面设计稿（样例数据，见 `work/界面示意.html` 与 `work/shot/`）
 - [x] 后端骨架：FastAPI + SQLAlchemy（SQLite / MySQL 可切换）
-  - [x] 多源采集适配器（微博热榜已接入、Mock 数据源）
+  - [x] 多源采集适配器（微博热榜、B站热搜已接入、Mock 数据源）
   - [x] 清洗 → 事件聚合（字符二元组相似度）→ 指标快照（热度、增速、供给、BOI、生命周期阶段）
   - [x] 账号画像、推荐打分（MMR 多样性）与推荐理由
   - [x] 大模型选题生成（无 API Key 时走模板兜底）
   - [x] 定时采集、采集日志、数据看板 `/dashboard`
   - [x] 接口文档 `/docs` 与接口示例 `backend/docs/api-examples/`
 - [ ] 供给侧数据验证（新增作品数 / 头部集中度）
+  - 已提供 B 站公开搜索探测脚本，见 [backend/README.md](backend/README.md)；尚未改变 BOI 计算口径
 - [ ] 前端接入真实接口（Vue 3）
 - [ ] 评估：回溯式离线评估 + 人工盲评 + 消融实验
 - [ ] 论文撰写
@@ -57,6 +58,8 @@ python scripts/init_db.py
 python scripts/seed_demo.py
 uvicorn app.main:app --port 8000
 ```
+
+> Windows PowerShell 下，把 `python3` 换成 `python`，把 `source .venv/bin/activate` 换成 `.\.venv\Scripts\Activate.ps1`，其余命令相同。
 
 - 接口文档：http://127.0.0.1:8000/docs
 - 数据看板：http://127.0.0.1:8000/dashboard

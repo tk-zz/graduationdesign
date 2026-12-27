@@ -10,6 +10,12 @@ def _reset() -> None:
     Base.metadata.create_all(engine)
 
 
+def test_unknown_platform_returns_400() -> None:
+    with TestClient(app) as client:
+        res = client.post("/api/pipeline/run", params={"platform": "unknown"})
+        assert res.status_code == 400
+
+
 def test_pipeline_events_recommend_plan() -> None:
     _reset()
     with TestClient(app) as client:
