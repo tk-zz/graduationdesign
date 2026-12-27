@@ -89,4 +89,5 @@ pytest -q
 
 - 第一版事件聚合用字符二元组相似度，后续可换成 embedding 聚类，`eventize()` 接口不变。
 - 指标里的 `head_concentration` 暂为 `None`（缺创作者粒度数据），BOI 里按 0.5 占位；`scripts/probe_supply.py` 已能采样 B 站作品与作者，待口径确认后再接入指标。
+- 多平台热度值量纲不同（微博 `num` 与 B站 `heat_score`）；当前 `event_metric.heat` 仍取原始最大值，跨平台聚合或推荐前需要先做平台内归一化（如分位数或 z-score），否则跨平台热度不能直接比较。
 - 不配置 `LLM_API_KEY` 时，方案生成返回模板占位（model = `stub-template`），接口结构不变。
