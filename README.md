@@ -21,7 +21,8 @@
   - [x] 定时采集、采集日志、数据看板 `/dashboard`
   - [x] 接口文档 `/docs` 与接口示例 `backend/docs/api-examples/`
 - [ ] 供给侧数据验证（新增作品数 / 头部集中度）
-  - 已提供 B 站公开搜索探测脚本，见 [backend/README.md](backend/README.md)；尚未改变 BOI 计算口径
+  - 已完成 B 站公开搜索的供给侧采样落库（`supply_work` 表）以及 `GET/POST /api/events/{id}/supply...` 接口；事件与推荐响应中也已带 `supply` 摘要，BOI 口径尚未切换
+  - 探测/刷新脚本与说明见 [backend/README.md](backend/README.md)
 - [ ] 前端接入真实接口（Vue 3）
 - [ ] 评估：回溯式离线评估 + 人工盲评 + 消融实验
 - [ ] 论文撰写
@@ -37,7 +38,7 @@
 │   │   ├── services/            # 采集/清洗/聚类/指标/推荐/生成/管线
 │   │   ├── api/routes/          # 各模块接口
 │   │   └── static/dashboard.html# 采集数据看板
-│   ├── scripts/                 # 初始化、演示数据、命令行采集
+│   ├── scripts/                 # 初始化、演示数据、命令行采集与供给刷新
 │   ├── tests/                   # 测试
 │   └── docs/api-examples/       # 接口约定示例
 ├── work/                        # 界面设计稿与截图（样例数据）

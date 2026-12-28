@@ -6,6 +6,7 @@ from app.api.routes.serializers import event_to_dict, metric_to_dict
 from app.db.session import get_db
 from app.models import Event, EventMetric, EventSource, RawItem
 from app.services.recommend.scoring import latest_metric
+from app.services.supply.store import latest_supply, refresh_event_supply
 
 router = APIRouter(prefix="/api/events", tags=["events"])
 
@@ -45,6 +46,7 @@ def get_event(event_id: int, db: Session = Depends(get_db)) -> dict:
     ).all()
     m = metrics[-1] if metrics else None
     data = event_to_dict(db, ev, m)
+    data["supply"] = latest_supply(db, ev.id, include_works=True)
     data["metric_history"] = [metric_to_dict(x) for x in metrics]
     data["sources"] = [
         {
@@ -57,3 +59,30 @@ def get_event(event_id: int, db: Session = Depends(get_db)) -> dict:
         for raw, _ in sources
     ]
     return data
+
+
+@router.get("/{event_id}/supply")
+def get_event_supply(event_id: int, db: Session = Depends(get_db)) -> dict:
+    ev = db.get(Event, event_id)
+    if ev is None:
+        raise HTTPException(status_code=404, detail="event not found")
+    return latest_supply(db, ev.id, include_works=True)
+
+
+@router.post("/{event_id}/supply/refresh")
+def refresh_event_supply_route(
+    event_id: int,
+    pages: int = Query(2, ge=1, le=5),
+    db: Session = Depends(get_db),
+) -> dict:
+    ev = db.get(Event, event_id)
+    if ev is None:
+        raise HTTPException(status_code=404, detail="event not found")
+    try:
+        return refresh_event_supply(db, ev, pages=pages)
+    except Exception as exc:
+        db.rollback()
+        raise HTTPException(
+            status_code=502,
+            detail=f"supply fetch failed: {type(exc).__name__}: {exc}",
+        ) from exc

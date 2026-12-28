@@ -5,6 +5,7 @@ from sqlalchemy import select
 from app.models import Account, Event, EventSource, Plan, RawItem, Recommendation, utcnow
 from app.services.generate.llm import chat_json
 from app.services.recommend.scoring import latest_metric
+from app.services.supply.store import latest_supply
 
 SYSTEM_PROMPT = """你是一个短视频选题策划助手。只能依据用户提供的证据包作答，不得编造热点或数据。
 输出必须是 JSON，包含字段：titles(数组，3个标题候选), angle(切入角度), hook(前3秒钩子),
@@ -41,6 +42,7 @@ def build_evidence(db, rec: Recommendation) -> dict:
             "domain": account.domain if account else None,
             "formats": account.formats if account else None,
         },
+        "supply": latest_supply(db, rec.event_id, include_works=True),
         "sources": [
             {"platform": raw.platform, "title": raw.title, "url": raw.url, "heat": raw.heat_value}
             for raw, _ in sources

@@ -1,6 +1,7 @@
 from sqlalchemy import select
 
 from app.models import Event, EventMetric, EventSource, Recommendation
+from app.services.supply.store import latest_supply
 
 
 def metric_to_dict(m: EventMetric | None) -> dict | None:
@@ -37,6 +38,7 @@ def event_to_dict(db, ev: Event, metric: EventMetric | None) -> dict:
         "first_seen_at": ev.first_seen_at.isoformat() if ev.first_seen_at else None,
         "last_seen_at": ev.last_seen_at.isoformat() if ev.last_seen_at else None,
         "metric": metric_to_dict(metric),
+        "supply": latest_supply(db, ev.id),
     }
 
 
@@ -55,4 +57,5 @@ def rec_to_dict(db, rec: Recommendation, event: Event, metric: EventMetric | Non
             "summary": event.summary,
         },
         "metric": metric_to_dict(metric),
+        "supply": latest_supply(db, event.id),
     }

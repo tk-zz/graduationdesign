@@ -37,6 +37,9 @@ def test_pipeline_events_recommend_plan() -> None:
 
         detail = client.get(f"/api/events/{events[0]['id']}").json()
         assert "sources" in detail and "metric_history" in detail
+        assert detail["supply"]["available"] is False
+        supply = client.get(f"/api/events/{events[0]['id']}/supply").json()
+        assert supply["available"] is False
 
         acc = client.post(
             "/api/accounts",
@@ -67,3 +70,4 @@ def test_pipeline_events_recommend_plan() -> None:
         assert len(p["titles"]) == 3
         assert len(p["storyboard"]) == 6
         assert p["model"] in ("llm", "stub-template")
+        assert p["evidence"]["supply"]["available"] is False

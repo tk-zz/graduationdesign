@@ -192,3 +192,30 @@ class CollectLog(Base):
     duration_ms: Mapped[int] = mapped_column(Integer, default=0)
     message: Mapped[str | None] = mapped_column(Text, default=None)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class SupplyWork(Base):
+    """供给侧作品：目前来自 B 站公开搜索的采样结果，用于展示和后续指标接入。"""
+
+    __tablename__ = "supply_work"
+    __table_args__ = (
+        UniqueConstraint("event_id", "platform", "bvid", name="uq_supply_work"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    event_id: Mapped[int] = mapped_column(
+        ForeignKey("event.id", ondelete="CASCADE"), index=True
+    )
+    platform: Mapped[str] = mapped_column(String(32), default="bilibili")
+    bvid: Mapped[str] = mapped_column(String(32))
+    title: Mapped[str] = mapped_column(String(512))
+    author: Mapped[str] = mapped_column(String(128), default="")
+    mid: Mapped[int] = mapped_column(Integer, default=0)
+    play: Mapped[int] = mapped_column(Integer, default=0)
+    like: Mapped[int] = mapped_column(Integer, default=0)
+    pubdate: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
+    url: Mapped[str | None] = mapped_column(String(512), default=None)
+    query: Mapped[str | None] = mapped_column(String(255), default=None)
+    fetched_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, index=True
+    )

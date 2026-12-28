@@ -12,10 +12,10 @@
     "platforms": [
       "weibo"
     ],
-    "first_seen_at": "2026-12-20T07:07:46.429798",
-    "last_seen_at": "2026-12-22T06:07:46.429798",
+    "first_seen_at": "2026-12-26T03:13:37.571392",
+    "last_seen_at": "2026-12-28T02:13:37.571392",
     "metric": {
-      "ts": "2026-12-22T07:00:00",
+      "ts": "2026-12-28T03:00:00",
       "heat": 91533.3,
       "heat_growth_24h": 0.46687980769230775,
       "acceleration": 0.46687980769230775,
@@ -23,6 +23,20 @@
       "supply_growth": 0.5,
       "head_concentration": null,
       "boi": 0.4889599358974359
+    },
+    "supply": {
+      "source": "bilibili_search",
+      "available": false,
+      "summary": {
+        "window_hours": 24,
+        "sampled_videos": 0,
+        "recent_videos": 0,
+        "authors": 0,
+        "head_concentration": null,
+        "top_author_share": null,
+        "top_authors": []
+      },
+      "last_fetched_at": null
     }
   },
   {
@@ -37,10 +51,10 @@
     "platforms": [
       "weibo"
     ],
-    "first_seen_at": "2026-12-20T07:07:46.429798",
-    "last_seen_at": "2026-12-22T06:07:46.429798",
+    "first_seen_at": "2026-12-26T03:13:37.571392",
+    "last_seen_at": "2026-12-28T02:13:37.571392",
     "metric": {
-      "ts": "2026-12-22T07:00:00",
+      "ts": "2026-12-28T03:00:00",
       "heat": 200028.8,
       "heat_growth_24h": 0.4059801785337737,
       "acceleration": 0.4059801785337737,
@@ -48,6 +62,20 @@
       "supply_growth": 0.5,
       "head_concentration": null,
       "boi": 0.46866005951125794
+    },
+    "supply": {
+      "source": "bilibili_search",
+      "available": false,
+      "summary": {
+        "window_hours": 24,
+        "sampled_videos": 0,
+        "recent_videos": 0,
+        "authors": 0,
+        "head_concentration": null,
+        "top_author_share": null,
+        "top_authors": []
+      },
+      "last_fetched_at": null
     }
   },
   {
@@ -63,10 +91,10 @@
     "platforms": [
       "weibo"
     ],
-    "first_seen_at": "2026-12-20T07:07:46.429798",
-    "last_seen_at": "2026-12-22T06:07:46.429798",
+    "first_seen_at": "2026-12-26T03:13:37.571392",
+    "last_seen_at": "2026-12-28T02:13:37.571392",
     "metric": {
-      "ts": "2026-12-22T07:00:00",
+      "ts": "2026-12-28T03:00:00",
       "heat": 56437.5,
       "heat_growth_24h": 0.2974137931034483,
       "acceleration": 0.2974137931034483,
@@ -74,6 +102,20 @@
       "supply_growth": 0.5,
       "head_concentration": null,
       "boi": 0.43247126436781613
+    },
+    "supply": {
+      "source": "bilibili_search",
+      "available": false,
+      "summary": {
+        "window_hours": 24,
+        "sampled_videos": 0,
+        "recent_videos": 0,
+        "authors": 0,
+        "head_concentration": null,
+        "top_author_share": null,
+        "top_authors": []
+      },
+      "last_fetched_at": null
     }
   },
   {
@@ -89,10 +131,10 @@
     "platforms": [
       "weibo"
     ],
-    "first_seen_at": "2026-12-20T07:07:46.429798",
-    "last_seen_at": "2026-12-22T06:07:46.429798",
+    "first_seen_at": "2026-12-26T03:13:37.571392",
+    "last_seen_at": "2026-12-28T02:13:37.571392",
     "metric": {
-      "ts": "2026-12-22T07:00:00",
+      "ts": "2026-12-28T03:00:00",
       "heat": 40450.0,
       "heat_growth_24h": 0.24845679012345678,
       "acceleration": 0.24845679012345678,
@@ -100,6 +142,20 @@
       "supply_growth": 0.5,
       "head_concentration": null,
       "boi": 0.41615226337448563
+    },
+    "supply": {
+      "source": "bilibili_search",
+      "available": false,
+      "summary": {
+        "window_hours": 24,
+        "sampled_videos": 0,
+        "recent_videos": 0,
+        "authors": 0,
+        "head_concentration": null,
+        "top_author_share": null,
+        "top_authors": []
+      },
+      "last_fetched_at": null
     }
   },
   {
@@ -114,10 +170,10 @@
     "platforms": [
       "weibo"
     ],
-    "first_seen_at": "2026-12-20T07:07:46.429798",
-    "last_seen_at": "2026-12-22T06:07:46.429798",
+    "first_seen_at": "2026-12-26T03:13:37.571392",
+    "last_seen_at": "2026-12-28T02:13:37.571392",
     "metric": {
-      "ts": "2026-12-22T07:00:00",
+      "ts": "2026-12-28T03:00:00",
       "heat": 41784.2,
       "heat_growth_24h": 0.2267821491485613,
       "acceleration": 0.2267821491485613,
@@ -125,6 +181,20 @@
       "supply_growth": 0.5,
       "head_concentration": null,
       "boi": 0.4089273830495204
+    },
+    "supply": {
+      "source": "bilibili_search",
+      "available": false,
+      "summary": {
+        "window_hours": 24,
+        "sampled_videos": 0,
+        "recent_videos": 0,
+        "authors": 0,
+        "head_concentration": null,
+        "top_author_share": null,
+        "top_authors": []
+      },
+      "last_fetched_at": null
     }
   },
   {
@@ -138,10 +208,10 @@
     "platforms": [
       "weibo"
     ],
-    "first_seen_at": "2026-12-20T07:07:46.429798",
-    "last_seen_at": "2026-12-22T06:07:46.429798",
+    "first_seen_at": "2026-12-26T03:13:37.571392",
+    "last_seen_at": "2026-12-28T02:13:37.571392",
     "metric": {
-      "ts": "2026-12-22T07:00:00",
+      "ts": "2026-12-28T03:00:00",
       "heat": 30183.3,
       "heat_growth_24h": 0.19774999999999998,
       "acceleration": 0.19774999999999998,
@@ -149,6 +219,20 @@
       "supply_growth": 0.5,
       "head_concentration": null,
       "boi": 0.39925000000000005
+    },
+    "supply": {
+      "source": "bilibili_search",
+      "available": false,
+      "summary": {
+        "window_hours": 24,
+        "sampled_videos": 0,
+        "recent_videos": 0,
+        "authors": 0,
+        "head_concentration": null,
+        "top_author_share": null,
+        "top_authors": []
+      },
+      "last_fetched_at": null
     }
   },
   {
@@ -162,10 +246,10 @@
     "platforms": [
       "weibo"
     ],
-    "first_seen_at": "2026-12-20T07:07:46.429798",
-    "last_seen_at": "2026-12-22T06:07:46.429798",
+    "first_seen_at": "2026-12-26T03:13:37.571392",
+    "last_seen_at": "2026-12-28T02:13:37.571392",
     "metric": {
-      "ts": "2026-12-22T07:00:00",
+      "ts": "2026-12-28T03:00:00",
       "heat": 16465.0,
       "heat_growth_24h": 0.15301120448179273,
       "acceleration": 0.15301120448179273,
@@ -173,6 +257,20 @@
       "supply_growth": 0.5,
       "head_concentration": null,
       "boi": 0.38433706816059754
+    },
+    "supply": {
+      "source": "bilibili_search",
+      "available": false,
+      "summary": {
+        "window_hours": 24,
+        "sampled_videos": 0,
+        "recent_videos": 0,
+        "authors": 0,
+        "head_concentration": null,
+        "top_author_share": null,
+        "top_authors": []
+      },
+      "last_fetched_at": null
     }
   },
   {
@@ -186,10 +284,10 @@
     "platforms": [
       "weibo"
     ],
-    "first_seen_at": "2026-12-20T07:07:46.429798",
-    "last_seen_at": "2026-12-22T06:07:46.429798",
+    "first_seen_at": "2026-12-26T03:13:37.571392",
+    "last_seen_at": "2026-12-28T02:13:37.571392",
     "metric": {
-      "ts": "2026-12-22T07:00:00",
+      "ts": "2026-12-28T03:00:00",
       "heat": 39106.2,
       "heat_growth_24h": 0.12860606060606053,
       "acceleration": 0.12860606060606053,
@@ -197,6 +295,20 @@
       "supply_growth": 0.5,
       "head_concentration": null,
       "boi": 0.3762020202020202
+    },
+    "supply": {
+      "source": "bilibili_search",
+      "available": false,
+      "summary": {
+        "window_hours": 24,
+        "sampled_videos": 0,
+        "recent_videos": 0,
+        "authors": 0,
+        "head_concentration": null,
+        "top_author_share": null,
+        "top_authors": []
+      },
+      "last_fetched_at": null
     }
   },
   {
@@ -211,10 +323,10 @@
     "platforms": [
       "weibo"
     ],
-    "first_seen_at": "2026-12-20T07:07:46.429798",
-    "last_seen_at": "2026-12-22T06:07:46.429798",
+    "first_seen_at": "2026-12-26T03:13:37.571392",
+    "last_seen_at": "2026-12-28T02:13:37.571392",
     "metric": {
-      "ts": "2026-12-22T07:00:00",
+      "ts": "2026-12-28T03:00:00",
       "heat": 47050.0,
       "heat_growth_24h": 0.07912844036697247,
       "acceleration": 0.07912844036697247,
@@ -222,6 +334,20 @@
       "supply_growth": 0.5,
       "head_concentration": null,
       "boi": 0.3597094801223242
+    },
+    "supply": {
+      "source": "bilibili_search",
+      "available": false,
+      "summary": {
+        "window_hours": 24,
+        "sampled_videos": 0,
+        "recent_videos": 0,
+        "authors": 0,
+        "head_concentration": null,
+        "top_author_share": null,
+        "top_authors": []
+      },
+      "last_fetched_at": null
     }
   },
   {
@@ -235,10 +361,10 @@
     "platforms": [
       "weibo"
     ],
-    "first_seen_at": "2026-12-20T07:07:46.429798",
-    "last_seen_at": "2026-12-22T06:07:46.429798",
+    "first_seen_at": "2026-12-26T03:13:37.571392",
+    "last_seen_at": "2026-12-28T02:13:37.571392",
     "metric": {
-      "ts": "2026-12-22T07:00:00",
+      "ts": "2026-12-28T03:00:00",
       "heat": 14100.0,
       "heat_growth_24h": -0.04081632653061224,
       "acceleration": -0.04081632653061224,
@@ -246,6 +372,20 @@
       "supply_growth": 0.5,
       "head_concentration": null,
       "boi": 0.31972789115646255
+    },
+    "supply": {
+      "source": "bilibili_search",
+      "available": false,
+      "summary": {
+        "window_hours": 24,
+        "sampled_videos": 0,
+        "recent_videos": 0,
+        "authors": 0,
+        "head_concentration": null,
+        "top_author_share": null,
+        "top_authors": []
+      },
+      "last_fetched_at": null
     }
   },
   {
@@ -260,10 +400,10 @@
     "platforms": [
       "weibo"
     ],
-    "first_seen_at": "2026-12-20T07:07:46.429798",
-    "last_seen_at": "2026-12-22T06:07:46.429798",
+    "first_seen_at": "2026-12-26T03:13:37.571392",
+    "last_seen_at": "2026-12-28T02:13:37.571392",
     "metric": {
-      "ts": "2026-12-22T07:00:00",
+      "ts": "2026-12-28T03:00:00",
       "heat": 16380.0,
       "heat_growth_24h": -0.061855670103092786,
       "acceleration": -0.061855670103092786,
@@ -271,6 +411,20 @@
       "supply_growth": 0.5,
       "head_concentration": null,
       "boi": 0.3127147766323024
+    },
+    "supply": {
+      "source": "bilibili_search",
+      "available": false,
+      "summary": {
+        "window_hours": 24,
+        "sampled_videos": 0,
+        "recent_videos": 0,
+        "authors": 0,
+        "head_concentration": null,
+        "top_author_share": null,
+        "top_authors": []
+      },
+      "last_fetched_at": null
     }
   }
 ]
