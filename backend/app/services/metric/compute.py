@@ -2,6 +2,7 @@ from datetime import datetime, timedelta
 
 from sqlalchemy import func, select
 
+from app.core.cache import invalidate_event_cache
 from app.models import Event, EventMetric, EventSource, RawItem
 from app.services.supply.store import supply_metric_values
 
@@ -148,4 +149,5 @@ def compute_metrics(db, now: datetime | None = None) -> int:
         written += 1
 
     db.commit()
+    invalidate_event_cache()
     return written

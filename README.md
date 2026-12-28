@@ -13,13 +13,15 @@
 
 - [x] 需求梳理与总体方案（见 `毕设目标澄清与初步工作方向.md`、`项目架构说明.md`）
 - [x] 前端界面设计稿（样例数据，见 `work/界面示意.html` 与 `work/shot/`）
-- [x] 后端骨架：FastAPI + SQLAlchemy（SQLite / MySQL 可切换）
+- [x] 后端：FastAPI + SQLAlchemy（SQLite / MySQL 可切换）
   - [x] 多源采集适配器（微博热榜、B站热搜、Mock 数据源）
-  - [x] 清洗 → 事件聚合 → 指标快照（平台内归一化热度、增速、供给采样、头部集中度、BOI、生命周期）
+  - [x] 清洗 → 事件聚合（BGE 中文句向量，模型不可用时回退字符二元组）→ 指标快照（平台内归一化热度、增速、供给采样、头部集中度、BOI、生命周期）
   - [x] 账号画像（手动 + 历史作品派生标签）、推荐打分（MMR 多样性）与推荐理由
   - [x] 大模型选题生成（evidence_id 引用、Pydantic 校验、重试、模板兜底）
   - [x] 定时采集与供给采样刷新、采集日志、数据看板 `/dashboard`
   - [x] 账号历史作品与方案反馈接口
+  - [x] Redis 缓存（事件列表/详情/供给/统计，Redis 不可用时自动跳过）
+  - [x] MySQL 8.0.44 实机测试通过（SQLite 与 MySQL 双库）
   - [x] 接口文档 `/docs` 与接口示例 `backend/docs/api-examples/`
 - [x] 供给侧数据验证（新增作品数 / 头部集中度）
   - B 站公开搜索采样写入 `supply_work`，有采样时接入 `supply_24h`、`head_concentration` 和 BOI；无采样时回退到原始条目数
@@ -66,7 +68,7 @@ python scripts/seed_demo.py
 uvicorn app.main:app --port 8000
 ```
 
-> Windows PowerShell 下，把 `python3` 换成 `python`，把 `source .venv/bin/activate` 换成 `.\.venv\Scripts\Activate.ps1`，其余命令相同。
+> Windows PowerShell 下，把 `python3` 换成 `python`，把 `source .venv/bin/activate` 换成 `.\.venv\Scripts\Activate.ps1`，其余命令相同。首次运行会下载 BGE 中文句向量模型；Hugging Face 不可直连时，`.env` 已配置 `HF_ENDPOINT=https://hf-mirror.com`。Redis 未启动时缓存会自动跳过。
 
 可选：立即刷新供给侧采样、回填历史指标并跑一次回溯评估：
 
@@ -85,6 +87,8 @@ python scripts/refresh_supply.py --limit 5 --pages 1
 ## 技术栈
 
 - 后端：Python、FastAPI、SQLAlchemy、SQLite / MySQL、APScheduler
+- 事件向量：sentence-transformers、PyTorch、Transformer（BAAI/bge-small-zh-v1.5）
+- 缓存：Redis（未启动时自动降级为无缓存）
 - 大模型：DeepSeek / Qwen（OpenAI 兼容接口）
 - 前端（规划）：Vue 3 + Vite + Element Plus + ECharts
 

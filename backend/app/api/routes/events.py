@@ -3,6 +3,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.api.routes.serializers import event_to_dict, metric_to_dict
+from app.core.cache import cache_get, cache_set
 from app.db.session import get_db
 from app.models import Event, EventMetric, EventSource, RawItem
 from app.services.metric.compute import compute_metrics
@@ -18,6 +19,11 @@ def list_events(
     limit: int = Query(50, ge=1, le=200),
     db: Session = Depends(get_db),
 ) -> list[dict]:
+    cache_key = f"tide:events:list:{phase or 'all'}:{limit}"
+    cached = cache_get(cache_key)
+    if cached is not None:
+        return cached
+
     stmt = select(Event)
     if phase:
         stmt = stmt.where(Event.phase == phase)
@@ -27,11 +33,17 @@ def list_events(
         m = latest_metric(db, ev.id)
         rows.append(event_to_dict(db, ev, m))
     rows.sort(key=lambda r: (r["metric"] or {}).get("boi") or 0, reverse=True)
-    return rows[:limit]
+    result = rows[:limit]
+    cache_set(cache_key, result)
+    return result
 
 
 @router.get("/{event_id}")
 def get_event(event_id: int, db: Session = Depends(get_db)) -> dict:
+    cache_key = f"tide:events:detail:{event_id}"
+    cached = cache_get(cache_key)
+    if cached is not None:
+        return cached
     ev = db.get(Event, event_id)
     if ev is None:
         raise HTTPException(status_code=404, detail="event not found")
@@ -59,15 +71,22 @@ def get_event(event_id: int, db: Session = Depends(get_db)) -> dict:
         }
         for raw, _ in sources
     ]
+    cache_set(cache_key, data)
     return data
 
 
 @router.get("/{event_id}/supply")
 def get_event_supply(event_id: int, db: Session = Depends(get_db)) -> dict:
+    cache_key = f"tide:events:supply:{event_id}"
+    cached = cache_get(cache_key)
+    if cached is not None:
+        return cached
     ev = db.get(Event, event_id)
     if ev is None:
         raise HTTPException(status_code=404, detail="event not found")
-    return latest_supply(db, ev.id, include_works=True)
+    data = latest_supply(db, ev.id, include_works=True)
+    cache_set(cache_key, data)
+    return data
 
 
 @router.post("/{event_id}/supply/refresh")

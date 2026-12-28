@@ -31,6 +31,10 @@ def test_pipeline_events_recommend_plan() -> None:
         logs = client.get("/api/pipeline/logs").json()
         assert len(logs) == 1 and logs[0]["status"] == "ok"
 
+        stats = client.get("/api/stats").json()
+        assert stats["raw_items"] > 0 and stats["events"] > 0
+        assert stats["daily_raw"]
+
         events = client.get("/api/events").json()
         assert len(events) > 0
         assert events[0]["metric"] is not None

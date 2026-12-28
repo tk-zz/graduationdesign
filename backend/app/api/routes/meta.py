@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.core.cache import cache_get, cache_set
 from app.db.session import get_db
 from app.models import CollectLog
 from app.services.collector import SUPPORTED_PLATFORMS, get_collector
@@ -52,6 +53,11 @@ def pipeline_logs(
 
 @router.get("/stats")
 def stats(db: Session = Depends(get_db)) -> dict:
+    cache_key = "tide:events:stats"
+    cached = cache_get(cache_key)
+    if cached is not None:
+        return cached
+
     from sqlalchemy import func
 
     from app.models import Event, RawItem
@@ -75,10 +81,12 @@ def stats(db: Session = Depends(get_db)) -> dict:
     latest_log = db.execute(
         select(CollectLog).order_by(CollectLog.id.desc()).limit(1)
     ).scalar_one_or_none()
-    return {
+    result = {
         "raw_items": raw_count,
         "events": event_count,
         "platforms": platforms,
         "daily_raw": daily,
         "latest_collect_at": latest_log.created_at.isoformat() if latest_log else None,
     }
+    cache_set(cache_key, result)
+    return result

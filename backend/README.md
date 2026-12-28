@@ -21,26 +21,42 @@ uvicorn app.main:app --reload --port 8000
 可选：立即刷新供给侧采样、回填历史指标并跑一次回溯评估：
 
 ```bash
-python scripts/refresh_supply.py --limit 5 --pages 1
 python scripts/backfill_metrics.py --hours 48 --reset
 python scripts/evaluate.py --account-id 1 --horizon-hours 24
+python scripts/refresh_supply.py --limit 5 --pages 1
 ```
 
 打开 http://127.0.0.1:8000/docs 看接口文档。
 
-> 升级提示：如果是从旧版本数据库升级，`EventMetric.heat` 的口径已经改为平台归一化值，旧的指标快照不能直接混用。建议删除 `data/tide.db` 后重新 seed，或执行 `python scripts/backfill_metrics.py --hours 48 --reset` 重算历史指标。`supply_work` 等新表会在启动或脚本执行时自动创建。
+首次运行会下载 BGE 中文句向量模型；Hugging Face 不可直连时 `.env` 已配置 `HF_ENDPOINT=https://hf-mirror.com`。模型不可用时事件聚合自动回退到字符二元组。Redis 未启动时缓存自动跳过。
+
+> 升级提示：如果是从旧版本数据库升级，`EventMetric.heat` 的口径已经改为平台归一化值，旧的指标快照不能直接混用。建议删除 `data/tide.db` 后重新 seed，或执行 `python scripts/backfill_metrics.py --hours 48 --reset` 重算历史指标。`supply_work` 等新表会在启动或脚本执行时自动创建。旧 `.env` 请对照 `.env.example` 补齐 `EMBEDDING_*`、`HF_ENDPOINT` 和 `REDIS_*`；不补时句向量自动回退、Redis 缓存自动跳过。
 
 ## 数据管线
 
 ```
-采集(collector) → 清洗(normalize) → 事件聚合(eventize) → 指标快照(compute_metrics)
-                                                        ↓
-                             账号画像 → 排序打分(scoring) → LLM 生成(generate)
+采集(collector) → 清洗(normalize) → 事件聚合(eventize，句向量/字符二元组) → 指标快照(compute_metrics)
+                                                                          ↓
+                                           账号画像 → 排序打分(scoring) → LLM 生成(generate)
 
 供给侧：B 站公开搜索 → supply_work → supply 指标/证据包
 ```
 
 当前采集器：微博热搜、B站热搜（公开接口）和 Mock 演示数据。
+
+## 语义向量事件聚合
+
+`eventize()` 默认使用 `BAAI/bge-small-zh-v1.5` 句向量计算事件相似度，阈值由 `EMBEDDING_MATCH_THRESHOLD` 控制：
+
+```env
+EMBEDDING_ENABLED=true
+EMBEDDING_MODEL=BAAI/bge-small-zh-v1.5
+EMBEDDING_MATCH_THRESHOLD=0.78
+EMBEDDING_DEVICE=cpu
+HF_ENDPOINT=https://hf-mirror.com
+```
+
+首次加载会下载模型；已缓存后优先离线加载。如果 `sentence-transformers` 未安装、模型下载失败或推理异常，会自动回退到字符二元组相似度，不影响接口可用性。
 
 一键触发采集：
 
@@ -83,6 +99,18 @@ SUPPLY_REFRESH_PAGES=1
 ```
 
 不要同时再配置系统 cron，否则会重复采集。每次采集的运行记录在 `collect_log`，接口：`GET /api/pipeline/logs?limit=20`。
+
+## Redis 缓存
+
+事件列表、事件详情、供给采样和统计接口使用 Redis 缓存，默认 TTL 30 秒；每次指标重算后清空 `tide:events:*` 缓存。
+
+```env
+REDIS_URL=redis://localhost:6379/0
+REDIS_CACHE_ENABLED=true
+REDIS_CACHE_TTL_SECONDS=30
+```
+
+Redis 连不上时所有缓存函数静默退化为 no-op，不影响 SQLite / MySQL 主流程；测试中默认关闭缓存。
 
 ## 账号与反馈
 
@@ -158,13 +186,24 @@ python scripts/evaluate.py --account-id 1 --horizon-hours 24
 
 ## 测试
 
+默认使用 SQLite 测试库：
+
 ```bash
 pytest -q
 ```
 
+可用 MySQL 8 跑同一套测试（测试会 drop / create 表，请使用专用测试库）：
+
+```powershell
+$env:TEST_DATABASE_URL = 'mysql+pymysql://tide:tide@127.0.0.1:3306/tide_test?charset=utf8mb4'
+pytest -q
+```
+
+当前 SQLite 与 MySQL 8.0.44 均通过 25 项测试。
+
 ## 说明
 
-- 第一版事件聚合用字符二元组相似度，后续可换成 embedding 聚类，`eventize()` 接口不变。
+- 事件聚合优先使用 BGE 句向量，依赖或模型不可用时回退字符二元组；向量模型首次加载较慢，后续会使用本地缓存。
 - B 站供给采样来自公开搜索、按相关度排序，属于采样口径；补充全量作品数需要更换数据源或做更完整的抓取。
 - 当前反爬和合规约束下只读取公开元数据，不下载视频、不登录、不采集个人信息。
-- 主要验证在 SQLite 上完成；MySQL 8 / Redis 7 的 Docker 配置已保留，但 MySQL 实机联调和 Redis 缓存尚未做。
+- SQLite 和 MySQL 8.0.44 均已实机跑通测试；Redis 缓存通过假客户端单元测试，真实 Redis 7 可通过 `docker compose up -d` 启动后使用。
