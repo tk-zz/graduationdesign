@@ -53,6 +53,23 @@ def main() -> None:
         (out_dir / "plan.json").write_text(
             json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8"
         )
+        works = client.post(
+            f"/api/accounts/{acc['id']}/works",
+            json=[
+                {"title": "美食探店｜菜市场早餐", "views": 12000, "likes": 800},
+                {"title": "美食探店：路边摊隐藏吃法", "views": 9000, "likes": 600},
+            ],
+        ).json()
+        (out_dir / "account_works.json").write_text(
+            json.dumps(works, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        feedback = client.post(
+            f"/api/plans/{plan['id']}/feedback",
+            json={"action": "accept", "note": "方向可用"},
+        ).json()
+        (out_dir / "feedback.json").write_text(
+            json.dumps(feedback, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
     print("written:", sorted(p.name for p in out_dir.glob("*.json")))
 
 

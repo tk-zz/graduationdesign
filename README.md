@@ -14,18 +14,24 @@
 - [x] 需求梳理与总体方案（见 `毕设目标澄清与初步工作方向.md`、`项目架构说明.md`）
 - [x] 前端界面设计稿（样例数据，见 `work/界面示意.html` 与 `work/shot/`）
 - [x] 后端骨架：FastAPI + SQLAlchemy（SQLite / MySQL 可切换）
-  - [x] 多源采集适配器（微博热榜、B站热搜已接入、Mock 数据源）
-  - [x] 清洗 → 事件聚合（字符二元组相似度）→ 指标快照（热度、增速、供给、BOI、生命周期阶段）
-  - [x] 账号画像、推荐打分（MMR 多样性）与推荐理由
-  - [x] 大模型选题生成（无 API Key 时走模板兜底）
-  - [x] 定时采集、采集日志、数据看板 `/dashboard`
+  - [x] 多源采集适配器（微博热榜、B站热搜、Mock 数据源）
+  - [x] 清洗 → 事件聚合 → 指标快照（平台内归一化热度、增速、供给采样、头部集中度、BOI、生命周期）
+  - [x] 账号画像（手动 + 历史作品派生标签）、推荐打分（MMR 多样性）与推荐理由
+  - [x] 大模型选题生成（evidence_id 引用、Pydantic 校验、重试、模板兜底）
+  - [x] 定时采集与供给采样刷新、采集日志、数据看板 `/dashboard`
+  - [x] 账号历史作品与方案反馈接口
   - [x] 接口文档 `/docs` 与接口示例 `backend/docs/api-examples/`
-- [ ] 供给侧数据验证（新增作品数 / 头部集中度）
-  - 已完成 B 站公开搜索的供给侧采样落库（`supply_work` 表）以及 `GET/POST /api/events/{id}/supply...` 接口；事件与推荐响应中也已带 `supply` 摘要，BOI 口径尚未切换
+- [x] 供给侧数据验证（新增作品数 / 头部集中度）
+  - B 站公开搜索采样写入 `supply_work`，有采样时接入 `supply_24h`、`head_concentration` 和 BOI；无采样时回退到原始条目数
+  - 注意：B 站搜索按相关度返回，属于采样口径，不是平台全量新增作品数
   - 探测/刷新脚本与说明见 [backend/README.md](backend/README.md)
 - [ ] 前端接入真实接口（Vue 3）
 - [ ] 评估：回溯式离线评估 + 人工盲评 + 消融实验
+  - [x] 回溯式离线评估与指标回填脚本（`scripts/backfill_metrics.py`、`scripts/evaluate.py`）
+  - [ ] 人工盲评、消融实验
 - [ ] 论文撰写
+
+本轮后，后端核心链路（采集 → 指标 → 账号 → 推荐 → 生成 → 反馈 → 评估）已基本打通；剩余主要是前端接入、真实数据积累和论文实验。
 
 ## 目录结构
 
@@ -35,10 +41,10 @@
 │   ├── app/
 │   │   ├── main.py              # 服务入口、路由注册
 │   │   ├── models/              # 数据表模型
-│   │   ├── services/            # 采集/清洗/聚类/指标/推荐/生成/管线
+│   │   ├── services/            # 采集/清洗/聚类/指标/推荐/生成/评估/管线
 │   │   ├── api/routes/          # 各模块接口
 │   │   └── static/dashboard.html# 采集数据看板
-│   ├── scripts/                 # 初始化、演示数据、命令行采集与供给刷新
+│   ├── scripts/                 # 初始化、演示数据、采集、供给刷新、指标回填与评估
 │   ├── tests/                   # 测试
 │   └── docs/api-examples/       # 接口约定示例
 ├── work/                        # 界面设计稿与截图（样例数据）
@@ -61,6 +67,14 @@ uvicorn app.main:app --port 8000
 ```
 
 > Windows PowerShell 下，把 `python3` 换成 `python`，把 `source .venv/bin/activate` 换成 `.\.venv\Scripts\Activate.ps1`，其余命令相同。
+
+可选：立即刷新供给侧采样、回填历史指标并跑一次回溯评估：
+
+```bash
+python scripts/backfill_metrics.py --hours 48 --reset
+python scripts/evaluate.py --account-id 1 --horizon-hours 24
+python scripts/refresh_supply.py --limit 5 --pages 1
+```
 
 - 接口文档：http://127.0.0.1:8000/docs
 - 数据看板：http://127.0.0.1:8000/dashboard

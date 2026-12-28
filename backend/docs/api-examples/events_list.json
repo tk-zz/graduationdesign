@@ -12,17 +12,17 @@
     "platforms": [
       "weibo"
     ],
-    "first_seen_at": "2026-12-26T03:13:37.571392",
-    "last_seen_at": "2026-12-28T02:13:37.571392",
+    "first_seen_at": "2026-12-26T03:26:53.198871",
+    "last_seen_at": "2026-12-28T02:26:53.198871",
     "metric": {
       "ts": "2026-12-28T03:00:00",
-      "heat": 91533.3,
-      "heat_growth_24h": 0.46687980769230775,
-      "acceleration": 0.46687980769230775,
+      "heat": 45.76006055128062,
+      "heat_growth_24h": 0.4668798076923076,
+      "acceleration": 0.4668798076923076,
       "supply_24h": 3,
       "supply_growth": 0.5,
       "head_concentration": null,
-      "boi": 0.4889599358974359
+      "boi": 0.48895993589743586
     },
     "supply": {
       "source": "bilibili_search",
@@ -51,13 +51,13 @@
     "platforms": [
       "weibo"
     ],
-    "first_seen_at": "2026-12-26T03:13:37.571392",
-    "last_seen_at": "2026-12-28T02:13:37.571392",
+    "first_seen_at": "2026-12-26T03:26:53.198871",
+    "last_seen_at": "2026-12-28T02:26:53.198871",
     "metric": {
       "ts": "2026-12-28T03:00:00",
-      "heat": 200028.8,
-      "heat_growth_24h": 0.4059801785337737,
-      "acceleration": 0.4059801785337737,
+      "heat": 100.0,
+      "heat_growth_24h": 0.4059801785337738,
+      "acceleration": 0.4059801785337738,
       "supply_24h": 3,
       "supply_growth": 0.5,
       "head_concentration": null,
@@ -91,13 +91,13 @@
     "platforms": [
       "weibo"
     ],
-    "first_seen_at": "2026-12-26T03:13:37.571392",
-    "last_seen_at": "2026-12-28T02:13:37.571392",
+    "first_seen_at": "2026-12-26T03:26:53.198871",
+    "last_seen_at": "2026-12-28T02:26:53.198871",
     "metric": {
       "ts": "2026-12-28T03:00:00",
-      "heat": 56437.5,
-      "heat_growth_24h": 0.2974137931034483,
-      "acceleration": 0.2974137931034483,
+      "heat": 28.214687085059754,
+      "heat_growth_24h": 0.29741379310344834,
+      "acceleration": 0.29741379310344834,
       "supply_24h": 3,
       "supply_growth": 0.5,
       "head_concentration": null,
@@ -131,13 +131,13 @@
     "platforms": [
       "weibo"
     ],
-    "first_seen_at": "2026-12-26T03:13:37.571392",
-    "last_seen_at": "2026-12-28T02:13:37.571392",
+    "first_seen_at": "2026-12-26T03:26:53.198871",
+    "last_seen_at": "2026-12-28T02:26:53.198871",
     "metric": {
       "ts": "2026-12-28T03:00:00",
-      "heat": 40450.0,
-      "heat_growth_24h": 0.24845679012345678,
-      "acceleration": 0.24845679012345678,
+      "heat": 20.22208801932522,
+      "heat_growth_24h": 0.24845679012345687,
+      "acceleration": 0.24845679012345687,
       "supply_24h": 3,
       "supply_growth": 0.5,
       "head_concentration": null,
@@ -170,17 +170,17 @@
     "platforms": [
       "weibo"
     ],
-    "first_seen_at": "2026-12-26T03:13:37.571392",
-    "last_seen_at": "2026-12-28T02:13:37.571392",
+    "first_seen_at": "2026-12-26T03:26:53.198871",
+    "last_seen_at": "2026-12-28T02:26:53.198871",
     "metric": {
       "ts": "2026-12-28T03:00:00",
-      "heat": 41784.2,
-      "heat_growth_24h": 0.2267821491485613,
-      "acceleration": 0.2267821491485613,
+      "heat": 20.88909197075621,
+      "heat_growth_24h": 0.226782149148561,
+      "acceleration": 0.226782149148561,
       "supply_24h": 3,
       "supply_growth": 0.5,
       "head_concentration": null,
-      "boi": 0.4089273830495204
+      "boi": 0.40892738304952037
     },
     "supply": {
       "source": "bilibili_search",
@@ -208,13 +208,13 @@
     "platforms": [
       "weibo"
     ],
-    "first_seen_at": "2026-12-26T03:13:37.571392",
-    "last_seen_at": "2026-12-28T02:13:37.571392",
+    "first_seen_at": "2026-12-26T03:26:53.198871",
+    "last_seen_at": "2026-12-28T02:26:53.198871",
     "metric": {
       "ts": "2026-12-28T03:00:00",
-      "heat": 30183.3,
-      "heat_growth_24h": 0.19774999999999998,
-      "acceleration": 0.19774999999999998,
+      "heat": 15.089477115295399,
+      "heat_growth_24h": 0.19775,
+      "acceleration": 0.19775,
       "supply_24h": 3,
       "supply_growth": 0.5,
       "head_concentration": null,
@@ -246,13 +246,13 @@
     "platforms": [
       "weibo"
     ],
-    "first_seen_at": "2026-12-26T03:13:37.571392",
-    "last_seen_at": "2026-12-28T02:13:37.571392",
+    "first_seen_at": "2026-12-26T03:26:53.198871",
+    "last_seen_at": "2026-12-28T02:26:53.198871",
     "metric": {
       "ts": "2026-12-28T03:00:00",
-      "heat": 16465.0,
-      "heat_growth_24h": 0.15301120448179273,
-      "acceleration": 0.15301120448179273,
+      "heat": 8.231314690684542,
+      "heat_growth_24h": 0.15301120448179265,
+      "acceleration": 0.15301120448179265,
       "supply_24h": 3,
       "supply_growth": 0.5,
       "head_concentration": null,
@@ -284,17 +284,17 @@
     "platforms": [
       "weibo"
     ],
-    "first_seen_at": "2026-12-26T03:13:37.571392",
-    "last_seen_at": "2026-12-28T02:13:37.571392",
+    "first_seen_at": "2026-12-26T03:26:53.198871",
+    "last_seen_at": "2026-12-28T02:26:53.198871",
     "metric": {
       "ts": "2026-12-28T03:00:00",
-      "heat": 39106.2,
-      "heat_growth_24h": 0.12860606060606053,
-      "acceleration": 0.12860606060606053,
+      "heat": 19.550284758994703,
+      "heat_growth_24h": 0.12860606060606036,
+      "acceleration": 0.12860606060606036,
       "supply_24h": 3,
       "supply_growth": 0.5,
       "head_concentration": null,
-      "boi": 0.3762020202020202
+      "boi": 0.37620202020202015
     },
     "supply": {
       "source": "bilibili_search",
@@ -323,17 +323,17 @@
     "platforms": [
       "weibo"
     ],
-    "first_seen_at": "2026-12-26T03:13:37.571392",
-    "last_seen_at": "2026-12-28T02:13:37.571392",
+    "first_seen_at": "2026-12-26T03:26:53.198871",
+    "last_seen_at": "2026-12-28T02:26:53.198871",
     "metric": {
       "ts": "2026-12-28T03:00:00",
-      "heat": 47050.0,
-      "heat_growth_24h": 0.07912844036697247,
-      "acceleration": 0.07912844036697247,
+      "heat": 23.521612887744165,
+      "heat_growth_24h": 0.0791284403669724,
+      "acceleration": 0.0791284403669724,
       "supply_24h": 3,
       "supply_growth": 0.5,
       "head_concentration": null,
-      "boi": 0.3597094801223242
+      "boi": 0.3597094801223241
     },
     "supply": {
       "source": "bilibili_search",
@@ -356,18 +356,19 @@
     "summary": null,
     "phase": "长尾",
     "keywords": [
-      "菜市场文学：把日子写成诗"
+      "菜市场文学",
+      "把日子写成诗"
     ],
     "platforms": [
       "weibo"
     ],
-    "first_seen_at": "2026-12-26T03:13:37.571392",
-    "last_seen_at": "2026-12-28T02:13:37.571392",
+    "first_seen_at": "2026-12-26T03:26:53.198871",
+    "last_seen_at": "2026-12-28T02:26:53.198871",
     "metric": {
       "ts": "2026-12-28T03:00:00",
-      "heat": 14100.0,
-      "heat_growth_24h": -0.04081632653061224,
-      "acceleration": -0.04081632653061224,
+      "heat": 7.048984946167752,
+      "heat_growth_24h": -0.040816326530612325,
+      "acceleration": -0.040816326530612325,
       "supply_24h": 3,
       "supply_growth": 0.5,
       "head_concentration": null,
@@ -400,13 +401,13 @@
     "platforms": [
       "weibo"
     ],
-    "first_seen_at": "2026-12-26T03:13:37.571392",
-    "last_seen_at": "2026-12-28T02:13:37.571392",
+    "first_seen_at": "2026-12-26T03:26:53.198871",
+    "last_seen_at": "2026-12-28T02:26:53.198871",
     "metric": {
       "ts": "2026-12-28T03:00:00",
-      "heat": 16380.0,
-      "heat_growth_24h": -0.061855670103092786,
-      "acceleration": -0.061855670103092786,
+      "heat": 8.188820809803389,
+      "heat_growth_24h": -0.06185567010309275,
+      "acceleration": -0.06185567010309275,
       "supply_24h": 3,
       "supply_growth": 0.5,
       "head_concentration": null,

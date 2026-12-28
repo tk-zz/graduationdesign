@@ -16,6 +16,11 @@ class Settings(BaseSettings):
     scheduler_enabled: bool = True
     platform_enabled: str = "weibo,bilibili"
 
+    supply_refresh_enabled: bool = True
+    supply_refresh_interval_minutes: int = 60
+    supply_refresh_limit: int = 5
+    supply_refresh_pages: int = 1
+
     llm_api_key: str = ""
     llm_base_url: str = "https://api.deepseek.com"
     llm_model: str = "deepseek-chat"

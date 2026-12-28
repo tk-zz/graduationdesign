@@ -6,7 +6,8 @@
 
 from __future__ import annotations
 
-from datetime import datetime
+from collections import Counter
+from datetime import datetime, timedelta
 
 from sqlalchemy import select
 
@@ -27,6 +28,7 @@ _EMPTY_SUMMARY = {
 def _work_payload(work: SupplyWork) -> dict:
     return {
         "id": work.id,
+        "evidence_id": f"supply:{work.id}",
         "bvid": work.bvid,
         "title": work.title,
         "author": work.author,
@@ -34,6 +36,53 @@ def _work_payload(work: SupplyWork) -> dict:
         "like": work.like,
         "pubdate": work.pubdate.isoformat() if work.pubdate else None,
         "url": work.url,
+    }
+
+
+def supply_metric_values(
+    db,
+    event_id: int,
+    now: datetime | None = None,
+    window_hours: int = 24,
+) -> dict | None:
+    """从 SupplyWork 计算指标层需要的供给快照。
+
+    只在已有供给采样时返回结果；没有可用作品时返回 None，让指标层回退到
+    原始的 RawItem 计数。作品要求 fetched_at <= now，避免回溯时用到未来数据。
+    """
+    now = now or utcnow()
+    works = db.execute(
+        select(SupplyWork).where(
+            SupplyWork.event_id == event_id,
+            SupplyWork.fetched_at <= now,
+        )
+    ).scalars().all()
+    dated = [work for work in works if work.pubdate is not None]
+    if not dated:
+        return None
+
+    current_start = now - timedelta(hours=window_hours)
+    previous_start = now - timedelta(hours=window_hours * 2)
+    recent = [work for work in dated if current_start <= work.pubdate <= now]
+    previous = [
+        work for work in dated if previous_start <= work.pubdate < current_start
+    ]
+    if previous:
+        supply_growth = (len(recent) - len(previous)) / len(previous)
+    else:
+        supply_growth = 1.0 if recent else 0.0
+
+    author_counts = Counter(work.author for work in recent if work.author)
+    total = sum(author_counts.values())
+    hhi = (
+        sum((count / total) ** 2 for count in author_counts.values())
+        if total
+        else None
+    )
+    return {
+        "supply_24h": len(recent),
+        "supply_growth": supply_growth,
+        "head_concentration": hhi,
     }
 
 
@@ -128,3 +177,36 @@ def refresh_event_supply(
     result["pages"] = pages
     result["fetched_videos"] = len(videos)
     return result
+
+
+def refresh_top_supply(
+    db,
+    limit: int = 5,
+    pages: int = 1,
+    now: datetime | None = None,
+) -> list[dict]:
+    """按当前热度取前 N 个事件刷新供给采样，并重算一次指标。"""
+    from app.services.metric.compute import compute_metrics
+    from app.services.recommend.scoring import latest_metric
+
+    now = now or utcnow()
+    events = db.execute(select(Event)).scalars().all()
+    rows = [(event, latest_metric(db, event.id, now)) for event in events]
+    rows.sort(key=lambda item: (item[1].heat if item[1] else 0), reverse=True)
+
+    results: list[dict] = []
+    for event, _metric in rows[: max(0, limit)]:
+        try:
+            results.append(refresh_event_supply(db, event, pages=pages, now=now))
+        except Exception as exc:
+            db.rollback()
+            results.append(
+                {
+                    "event_id": event.id,
+                    "available": False,
+                    "error": f"{type(exc).__name__}: {exc}",
+                }
+            )
+    if results:
+        compute_metrics(db, now=now)
+    return results

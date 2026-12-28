@@ -1,21 +1,21 @@
 {
-  "batch_id": "9ec0ed846b7a",
+  "batch_id": "89255755aa3f",
   "items": [
     {
       "id": 1,
-      "batch_id": "9ec0ed846b7a",
+      "batch_id": "89255755aa3f",
       "rank": 1,
-      "score": 77.1,
+      "score": 66.9,
       "sub_scores": {
         "match": 100.0,
-        "heat": 79.2,
+        "heat": 28.2,
         "novelty": 94.0,
         "competition": 50.0,
         "timeliness": 100.0,
         "risk": 0.0,
-        "total": 77.1
+        "total": 66.9
       },
-      "reason": "热度与匹配度均衡，具备较高可执行性：匹配度 100 / 热度 79 / 新颖度 94 / 竞争度 50",
+      "reason": "热度与匹配度均衡，具备较高可执行性：匹配度 100 / 热度 28 / 新颖度 94 / 竞争度 50",
       "event": {
         "id": 9,
         "name": "哈尔滨 铁锅炖 排队",
@@ -24,9 +24,9 @@
       },
       "metric": {
         "ts": "2026-12-28T03:00:00",
-        "heat": 56437.5,
-        "heat_growth_24h": 0.2974137931034483,
-        "acceleration": 0.2974137931034483,
+        "heat": 28.214687085059754,
+        "heat_growth_24h": 0.29741379310344834,
+        "acceleration": 0.29741379310344834,
         "supply_24h": 3,
         "supply_growth": 0.5,
         "head_concentration": null,
@@ -49,19 +49,19 @@
     },
     {
       "id": 2,
-      "batch_id": "9ec0ed846b7a",
+      "batch_id": "89255755aa3f",
       "rank": 2,
-      "score": 76.7,
+      "score": 65.3,
       "sub_scores": {
         "match": 100.0,
-        "heat": 76.8,
+        "heat": 20.2,
         "novelty": 94.0,
         "competition": 50.0,
         "timeliness": 100.0,
         "risk": 0.0,
-        "total": 76.7
+        "total": 65.3
       },
-      "reason": "热度与匹配度均衡，具备较高可执行性：匹配度 100 / 热度 77 / 新颖度 94 / 竞争度 50",
+      "reason": "热度与匹配度均衡，具备较高可执行性：匹配度 100 / 热度 20 / 新颖度 94 / 竞争度 50",
       "event": {
         "id": 11,
         "name": "路边摊 炒面 年味",
@@ -70,9 +70,9 @@
       },
       "metric": {
         "ts": "2026-12-28T03:00:00",
-        "heat": 40450.0,
-        "heat_growth_24h": 0.24845679012345678,
-        "acceleration": 0.24845679012345678,
+        "heat": 20.22208801932522,
+        "heat_growth_24h": 0.24845679012345687,
+        "acceleration": 0.24845679012345687,
         "supply_24h": 3,
         "supply_growth": 0.5,
         "head_concentration": null,
@@ -95,19 +95,19 @@
     },
     {
       "id": 3,
-      "batch_id": "9ec0ed846b7a",
+      "batch_id": "89255755aa3f",
       "rank": 3,
-      "score": 76.7,
+      "score": 65.5,
       "sub_scores": {
         "match": 100.0,
-        "heat": 77.0,
+        "heat": 20.9,
         "novelty": 94.0,
         "competition": 50.0,
         "timeliness": 100.0,
         "risk": 0.0,
-        "total": 76.7
+        "total": 65.5
       },
-      "reason": "热度与匹配度均衡，具备较高可执行性：匹配度 100 / 热度 77 / 新颖度 94 / 竞争度 50",
+      "reason": "热度与匹配度均衡，具备较高可执行性：匹配度 100 / 热度 21 / 新颖度 94 / 竞争度 50",
       "event": {
         "id": 10,
         "name": "小城早餐店 排队两小时",
@@ -116,13 +116,13 @@
       },
       "metric": {
         "ts": "2026-12-28T03:00:00",
-        "heat": 41784.2,
-        "heat_growth_24h": 0.2267821491485613,
-        "acceleration": 0.2267821491485613,
+        "heat": 20.88909197075621,
+        "heat_growth_24h": 0.226782149148561,
+        "acceleration": 0.226782149148561,
         "supply_24h": 3,
         "supply_growth": 0.5,
         "head_concentration": null,
-        "boi": 0.4089273830495204
+        "boi": 0.40892738304952037
       },
       "supply": {
         "source": "bilibili_search",
@@ -141,19 +141,19 @@
     },
     {
       "id": 4,
-      "batch_id": "9ec0ed846b7a",
+      "batch_id": "89255755aa3f",
       "rank": 4,
-      "score": 66.9,
+      "score": 54.5,
       "sub_scores": {
         "match": 100.0,
-        "heat": 69.2,
+        "heat": 7.0,
         "novelty": 94.0,
         "competition": 50.0,
         "timeliness": 45.0,
         "risk": 0.0,
-        "total": 66.9
+        "total": 54.5
       },
-      "reason": "热度与匹配度均衡，具备较高可执行性：匹配度 100 / 热度 69 / 新颖度 94 / 竞争度 50",
+      "reason": "热度与匹配度均衡，具备较高可执行性：匹配度 100 / 热度 7 / 新颖度 94 / 竞争度 50",
       "event": {
         "id": 5,
         "name": "菜市场文学：把日子写成诗",
@@ -162,9 +162,9 @@
       },
       "metric": {
         "ts": "2026-12-28T03:00:00",
-        "heat": 14100.0,
-        "heat_growth_24h": -0.04081632653061224,
-        "acceleration": -0.04081632653061224,
+        "heat": 7.048984946167752,
+        "heat_growth_24h": -0.040816326530612325,
+        "acceleration": -0.040816326530612325,
         "supply_24h": 3,
         "supply_growth": 0.5,
         "head_concentration": null,

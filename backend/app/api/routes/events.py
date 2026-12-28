@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 from app.api.routes.serializers import event_to_dict, metric_to_dict
 from app.db.session import get_db
 from app.models import Event, EventMetric, EventSource, RawItem
+from app.services.metric.compute import compute_metrics
 from app.services.recommend.scoring import latest_metric
 from app.services.supply.store import latest_supply, refresh_event_supply
 
@@ -79,7 +80,9 @@ def refresh_event_supply_route(
     if ev is None:
         raise HTTPException(status_code=404, detail="event not found")
     try:
-        return refresh_event_supply(db, ev, pages=pages)
+        result = refresh_event_supply(db, ev, pages=pages)
+        result["metrics_written"] = compute_metrics(db)
+        return result
     except Exception as exc:
         db.rollback()
         raise HTTPException(

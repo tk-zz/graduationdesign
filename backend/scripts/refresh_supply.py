@@ -20,6 +20,7 @@ from sqlalchemy import select  # noqa: E402
 from app.db.base import Base  # noqa: E402
 from app.db.session import SessionLocal, engine  # noqa: E402
 from app.models import Event  # noqa: E402
+from app.services.metric.compute import compute_metrics  # noqa: E402
 from app.services.recommend.scoring import latest_metric  # noqa: E402
 from app.services.supply.store import refresh_event_supply  # noqa: E402
 
@@ -67,6 +68,8 @@ def main() -> int:
                 print(f"刷新失败：{type(exc).__name__}: {exc}")
                 continue
             print(json.dumps(result, ensure_ascii=False, indent=2))
+        if rows:
+            print("metrics recomputed:", compute_metrics(db, now=now))
     return 0
 
 

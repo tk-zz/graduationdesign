@@ -28,7 +28,10 @@ def similarity(a: str, b: str) -> float:
 def extract_keywords(title: str) -> list[str]:
     parts = [
         p
-        for p in re.split(r"[\s/|,，、。!！?？#【】\[\]（）()]+", title or "")
+        for p in re.split(
+            r"[\s/|｜,，、。!！?？#【】\[\]（）()：:；;\"'“”‘’·—\-~～《》{}\\]+",
+            title or "",
+        )
         if len(p) >= 2
     ]
     return parts[:5] or ([title] if title else [])

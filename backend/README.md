@@ -1,6 +1,6 @@
 # 潮汐 TIDE · 后端
 
-短视频热点选题推荐系统 后端骨架（FastAPI + SQLAlchemy）。
+短视频热点选题推荐系统 后端（FastAPI + SQLAlchemy）。
 
 > Windows PowerShell 下，把 `python3` 换成 `python`，把 `source .venv/bin/activate` 换成 `.\.venv\Scripts\Activate.ps1`，其余命令相同。
 
@@ -18,7 +18,17 @@ python scripts/seed_demo.py # 写入演示数据 + 生成推荐 + 生成方案
 uvicorn app.main:app --reload --port 8000
 ```
 
+可选：立即刷新供给侧采样、回填历史指标并跑一次回溯评估：
+
+```bash
+python scripts/refresh_supply.py --limit 5 --pages 1
+python scripts/backfill_metrics.py --hours 48 --reset
+python scripts/evaluate.py --account-id 1 --horizon-hours 24
+```
+
 打开 http://127.0.0.1:8000/docs 看接口文档。
+
+> 升级提示：如果是从旧版本数据库升级，`EventMetric.heat` 的口径已经改为平台归一化值，旧的指标快照不能直接混用。建议删除 `data/tide.db` 后重新 seed，或执行 `python scripts/backfill_metrics.py --hours 48 --reset` 重算历史指标。`supply_work` 等新表会在启动或脚本执行时自动创建。
 
 ## 数据管线
 
@@ -26,11 +36,13 @@ uvicorn app.main:app --reload --port 8000
 采集(collector) → 清洗(normalize) → 事件聚合(eventize) → 指标快照(compute_metrics)
                                                         ↓
                              账号画像 → 排序打分(scoring) → LLM 生成(generate)
+
+供给侧：B 站公开搜索 → supply_work → supply 指标/证据包
 ```
 
 当前采集器：微博热搜、B站热搜（公开接口）和 Mock 演示数据。
 
-一键触发采集（开发用 mock 数据，不依赖外网）：
+一键触发采集：
 
 ```bash
 curl -X POST "http://127.0.0.1:8000/api/pipeline/run?platform=mock"
@@ -38,16 +50,85 @@ curl -X POST "http://127.0.0.1:8000/api/pipeline/run?platform=weibo"
 curl -X POST "http://127.0.0.1:8000/api/pipeline/run?platform=bilibili"
 ```
 
-不启动服务、直接命令行采一次（会写 `collect_log`）：
+不启动服务、直接命令行采一次：
 
 ```bash
 SCHEDULER_ENABLED=false .venv/bin/python scripts/collect_once.py --platform weibo
 SCHEDULER_ENABLED=false .venv/bin/python scripts/collect_once.py --platform bilibili
 ```
 
-定时采集由服务内置的 APScheduler 负责：启动时 `SCHEDULER_ENABLED=true`（默认），每 `COLLECT_INTERVAL_MINUTES` 分钟依次采集 `PLATFORM_ENABLED` 中的平台（默认 `weibo,bilibili`）。不要同时再配置系统 cron，否则会重复采集。
+## 指标口径
 
-每次采集的运行记录（条数、耗时、是否失败）在 `collect_log` 表，接口：`GET /api/pipeline/logs?limit=20`。
+- **热度**：每个平台以近 7 天最高原始热度为峰值，先把原始热度换算成 0-100，再取事件 24h 内最大值。原始热度仍保留在 `raw_item.heat_value`。这样不同平台的热度可以横向比较，同时同一平台 24h 增速仍保持原始热度的相对变化。
+- **供给**：事件存在 `supply_work` 且作品 `fetched_at <= 计算时刻` 时，使用近 24h 采样作品数和上一 24h 采样数计算供给增速；没有采样时回退到 `raw_item` 计数。
+- **头部集中度**：有供给采样时使用近 24h 作品作者的 HHI；没有采样时为 `None`，BOI 中按 0.5 占位。
+- **BOI**：`(1 + 热度增速) / (1 + 供给增速) × (1 - 头部集中度)`；当 `1 + 供给增速 <= 0` 时置 0，避免除零。
+- **生命周期**：由 `heat_growth_24h`、`supply_growth` 和事件年龄共同判定为 潜伏 / 上升 / 爆发 / 衰退 / 长尾。
+
+## 定时任务
+
+内置 APScheduler 负责两条任务：
+
+- 每 `COLLECT_INTERVAL_MINUTES` 分钟采集 `PLATFORM_ENABLED` 中的平台（默认 `weibo,bilibili`）；
+- 每 `SUPPLY_REFRESH_INTERVAL_MINUTES` 分钟刷新热度前 `SUPPLY_REFRESH_LIMIT` 个事件的 B 站供给采样（默认 60 分钟、5 个事件、1 页），刷新后重算指标。
+
+可通过 `.env` 关闭或调整：
+
+```env
+PLATFORM_ENABLED=weibo,bilibili
+SUPPLY_REFRESH_ENABLED=true
+SUPPLY_REFRESH_INTERVAL_MINUTES=60
+SUPPLY_REFRESH_LIMIT=5
+SUPPLY_REFRESH_PAGES=1
+```
+
+不要同时再配置系统 cron，否则会重复采集。每次采集的运行记录在 `collect_log`，接口：`GET /api/pipeline/logs?limit=20`。
+
+## 账号与反馈
+
+- `POST /api/accounts/{id}/works`：批量新增历史作品，body 是数组；重复标题会跳过，并自动从标题派生 `profile_json.derived_tags`。
+- `GET /api/accounts/{id}/works`：查看历史作品。
+- `DELETE /api/accounts/{id}/works/{work_id}`：删除作品并重算派生标签。
+- `POST /api/plans/{id}/feedback`：提交反馈，`action` 支持 `accept` / `reject` / `favorite`。
+- `GET /api/plans/{id}/feedback`：查看某个方案的反馈。
+
+## 大模型生成与证据引用
+
+- 证据包会为事件、指标、账号、来源条目和 Top5 供给作品分配 `evidence_id`。
+- 生成结果要求 `titles`（3 个）、`storyboard`（6 项）、`citations`、`evidence_ids`；每个 storyboard 项和每条 citation 都必须引用有效的 `evidence_id`。
+- 使用 Pydantic 校验结构、数量和引用；校验失败时最多重试一次，仍失败则回退到模板结果。
+- 没有 `LLM_API_KEY` 时使用 `model = stub-template`，但结构、引用和接口字段保持一致。
+- 方案的 `evidence` 中会保存本次证据包及 `citations` / `evidence_ids`。
+
+## 供给侧采样
+
+`scripts/probe_supply.py` 只读探测 B 站公开搜索能否提供近 24h 作品数和头部集中度：
+
+```bash
+python scripts/probe_supply.py --limit 3 --pages 2
+```
+
+`scripts/refresh_supply.py` 会把搜索结果写入 `supply_work` 表并重算指标：
+
+```bash
+python scripts/refresh_supply.py --limit 5 --pages 2
+python scripts/refresh_supply.py --event-id 2 --pages 1
+```
+
+事件详情接口 `GET /api/events/{id}` 会返回 `supply`（含 `top_works`），事件列表和推荐接口也带 `supply` 摘要；也可以直接调用 `GET /api/events/{id}/supply` 读取，或调用 `POST /api/events/{id}/supply/refresh` 实时刷新并重算指标。
+
+注意：B 站搜索按相关度返回，当前是采样口径，不是平台全量新增作品数；查询词和采样页数会影响结果，论文中需要明确说明这一限制。
+
+## 评估
+
+先回填历史指标，再跑回溯评估：
+
+```bash
+python scripts/backfill_metrics.py --hours 48 --reset
+python scripts/evaluate.py --account-id 1 --horizon-hours 24
+```
+
+评估脚本在 as_of 时刻只使用之前的数据生成推荐，并和“纯热榜 top-k”基线比较未来热度的前 25% 命中率、平均 uplift 和账号平均匹配度。当前是第一版：事件聚合仍基于全量数据完成，未来热度使用固定整点快照。在示例 Mock 数据上，账号匹配版的 mean_match 明显高于纯热榜基线，但未来全局热度命中率可能更低；这不能代表真实效果，需要用真实采集数据、调整权重并结合人工评测后再作结论。
 
 ## 接口
 
@@ -56,43 +137,24 @@ SCHEDULER_ENABLED=false .venv/bin/python scripts/collect_once.py --platform bili
 | GET | /api/health | 健康检查 |
 | POST | /api/pipeline/run?platform=weibo\|bilibili\|mock | 跑一次采集→事件→指标 |
 | GET | /api/pipeline/logs | 采集运行日志（最近 N 次） |
-| GET | /api/stats | 数据看板统计（原始条目/事件/平台/每日采集量/最近采集时间） |
+| GET | /api/stats | 数据看板统计 |
 | GET | /dashboard | 采集数据看板页面 |
-| GET | /api/events | 事件列表（按机会指数排序，含 `supply` 摘要） |
-| GET | /api/events/{id} | 事件详情（指标历史 + 来源 + 供给采样 Top5 作品） |
-| GET | /api/events/{id}/supply | 读取该事件已保存的供给侧采样摘要与 Top5 作品 |
-| POST | /api/events/{id}/supply/refresh?pages=2 | 抓取 B 站公开搜索并保存该事件的供给采样 |
+| GET | /api/events | 事件列表（按 BOI 排序，含 `supply` 摘要） |
+| GET | /api/events/{id} | 事件详情（指标历史 + 来源 + 供给 Top5） |
+| GET | /api/events/{id}/supply | 读取供给侧采样摘要与 Top5 |
+| POST | /api/events/{id}/supply/refresh?pages=2 | 刷新供给采样并重算指标 |
 | GET/POST | /api/accounts | 账号列表 / 新建账号 |
 | GET/PUT | /api/accounts/{id} | 账号详情 / 修改画像 |
+| GET/POST | /api/accounts/{id}/works | 历史作品列表 / 批量新增 |
+| DELETE | /api/accounts/{id}/works/{work_id} | 删除历史作品 |
 | POST | /api/recommendations | 给账号生成推荐 `{account_id, top_k}` |
 | GET | /api/recommendations?account_id= | 最近一批推荐 |
 | POST | /api/plans | 由推荐生成选题方案 `{recommendation_id}` |
-| GET | /api/plans/{id} | 方案详情 |
+| GET | /api/plans/{id} | 方案详情（含证据引用、反馈） |
+| POST | /api/plans/{id}/feedback | 提交方案反馈 |
+| GET | /api/plans/{id}/feedback | 查看方案反馈 |
 
 接口响应示例见 `docs/api-examples/`（由 `scripts/dump_api_examples.py` 生成）。
-
-## 供给侧数据探测
-
-`scripts/probe_supply.py` 会取当前事件，调用 B 站公开搜索接口，统计最近 24 小时的采样作品数、作者作品份额 HHI 和头部作者占比，用于验证“新增作品数 / 头部集中度”是否可从公开数据中得到：
-
-```bash
-python scripts/probe_supply.py --limit 3 --pages 2
-```
-
-该脚本只读数据库、不写数据库，也不改变现有 BOI 口径。B 站搜索结果按相关度返回，目前是采样口径，不是平台全量新增作品数；正式接入指标前需要确认口径。
-
-## 供给侧采样落库
-
-`scripts/refresh_supply.py` 会按事件名调用 B 站公开搜索，把作品写入 `supply_work` 表，并返回近 24 小时采样作品数、作者作品份额 HHI、头部作者占比和 Top5 作品：
-
-```bash
-python scripts/refresh_supply.py --limit 5 --pages 2
-python scripts/refresh_supply.py --event-id 2 --pages 1
-```
-
-事件详情接口 `GET /api/events/{id}` 会返回 `supply`（含 `top_works`），事件列表和推荐接口也带有 `supply` 摘要；也可以直接调用 `GET /api/events/{id}/supply` 读取，或调用 `POST /api/events/{id}/supply/refresh` 实时刷新。
-
-该功能当前只提供供给侧采样数据和接口，不改变 `event_metric.supply_24h`、`head_concentration`，也尚未参与 BOI；等指标口径确认后再切换。生成选题方案时，`build_evidence()` 会把 `supply` 摘要和 Top5 作品放进证据包，供大模型在证据约束下参考。
 
 ## 测试
 
@@ -103,6 +165,6 @@ pytest -q
 ## 说明
 
 - 第一版事件聚合用字符二元组相似度，后续可换成 embedding 聚类，`eventize()` 接口不变。
-- 指标里的 `head_concentration` 暂为 `None`，BOI 里按 0.5 占位；供给侧采样现在可以写入 `supply_work` 并通过 `supply` 字段/接口查看，但尚未接入 `event_metric` 和 BOI，等口径确认后再切换。
-- 多平台热度值量纲不同（微博 `num` 与 B站 `heat_score`）；当前 `event_metric.heat` 仍取原始最大值，跨平台聚合或推荐前需要先做平台内归一化（如分位数或 z-score），否则跨平台热度不能直接比较。
-- 不配置 `LLM_API_KEY` 时，方案生成返回模板占位（model = `stub-template`），接口结构不变。
+- B 站供给采样来自公开搜索、按相关度排序，属于采样口径；补充全量作品数需要更换数据源或做更完整的抓取。
+- 当前反爬和合规约束下只读取公开元数据，不下载视频、不登录、不采集个人信息。
+- 主要验证在 SQLite 上完成；MySQL 8 / Redis 7 的 Docker 配置已保留，但 MySQL 实机联调和 Redis 缓存尚未做。

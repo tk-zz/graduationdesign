@@ -71,3 +71,14 @@ def test_pipeline_events_recommend_plan() -> None:
         assert len(p["storyboard"]) == 6
         assert p["model"] in ("llm", "stub-template")
         assert p["evidence"]["supply"]["available"] is False
+        assert p["citations"] and p["evidence_ids"]
+
+        fb = client.post(
+            f"/api/plans/{p['id']}/feedback",
+            json={"action": "accept", "note": "方向可用"},
+        )
+        assert fb.status_code == 200
+        assert fb.json()["action"] == "accept"
+        feedback = client.get(f"/api/plans/{p['id']}/feedback").json()
+        assert len(feedback) == 1
+        assert len(client.get(f"/api/plans/{p['id']}").json()["feedback"]) == 1
