@@ -24,10 +24,13 @@
 
 ```bash
 cd backend
+powershell -ExecutionPolicy Bypass -File scripts\local_mysql.ps1 start
 python scripts/init_db.py
 python scripts/seed_demo.py
 uvicorn app.main:app --port 8000
 ```
+
+上面的 MySQL 启动命令适用于 Windows 的项目专用实例；macOS/Linux 或已有 MySQL 8 请先按 [后端 README](../backend/README.md) 启动数据库。
 
 再启动前端：
 

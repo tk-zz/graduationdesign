@@ -1,5 +1,8 @@
 from datetime import datetime, timedelta, timezone
 
+from app.db.base import Base
+from app.db.session import SessionLocal, engine
+from app.models import Event, SupplyWork
 from app.services.supply.bilibili import (
     clean_title,
     extract_videos,
@@ -101,3 +104,29 @@ def test_probe_event_uses_search_results(monkeypatch) -> None:
     assert result["source"] == "bilibili_search"
     assert result["summary"]["recent_videos"] == 1
     assert result["top_videos"][0]["title"] == "标题"
+
+
+def test_supply_work_supports_large_bilibili_ids() -> None:
+    Base.metadata.drop_all(engine)
+    Base.metadata.create_all(engine)
+    now = datetime(2026, 1, 2, 12, 0, 0)
+    with SessionLocal() as db:
+        event = Event(name="大 mid 事件", first_seen_at=now)
+        db.add(event)
+        db.flush()
+        work = SupplyWork(
+            event_id=event.id,
+            platform="bilibili",
+            bvid="BV1BIGMID",
+            title="大 mid 作品",
+            author="测试作者",
+            mid=3_000_000_000,
+            play=3_000_000_000,
+            like=3_000_000_000,
+        )
+        db.add(work)
+        db.commit()
+        db.refresh(work)
+        assert work.mid == 3_000_000_000
+        assert work.play == 3_000_000_000
+        assert work.like == 3_000_000_000

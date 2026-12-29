@@ -9,7 +9,7 @@ class Settings(BaseSettings):
     )
 
     app_name: str = "潮汐 TIDE · 短视频热点选题推荐系统"
-    database_url: str = "sqlite:///./data/tide.db"
+    database_url: str = "mysql+pymysql://tide:tide@127.0.0.1:3307/tide?charset=utf8mb4"
     redis_url: str = "redis://localhost:6379/0"
     redis_cache_enabled: bool = True
     redis_cache_ttl_seconds: int = 30

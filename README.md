@@ -21,7 +21,8 @@
   - [x] 定时采集与供给采样刷新、采集日志、数据看板 `/dashboard`
   - [x] 账号历史作品与方案反馈接口
   - [x] Redis 缓存（事件列表/详情/供给/统计，Redis 不可用时自动跳过）
-  - [x] MySQL 8.0.44 实机测试通过（SQLite 与 MySQL 双库）
+  - [x] MySQL 8.0.44 默认运行，SQLite 兼容回退；SQLite 与 MySQL 双库测试通过
+    - 演示数据已从 SQLite 迁移到 MySQL；迁移脚本见 `backend/scripts/migrate_sqlite_to_mysql.py`
   - [x] 接口文档 `/docs` 与接口示例 `backend/docs/api-examples/`
 - [x] 供给侧数据验证（新增作品数 / 头部集中度）
   - B 站公开搜索采样写入 `supply_work`，有采样时接入 `supply_24h`、`head_concentration` 和 BOI；无采样时回退到原始条目数
@@ -53,7 +54,7 @@
 │   │   ├── services/            # 采集/清洗/聚类/指标/推荐/生成/评估/管线
 │   │   ├── api/routes/          # 各模块接口
 │   │   └── static/dashboard.html# 采集数据看板
-│   ├── scripts/                 # 初始化、演示数据、采集、供给刷新、指标回填与评估
+│   ├── scripts/                 # 初始化、演示数据、采集、供给刷新、指标回填、评估、MySQL 本地实例与迁移
 │   ├── tests/                   # 测试
 │   └── docs/api-examples/       # 接口约定示例
 ├── frontend/                    # 前端（Vue 3 + Vite + TypeScript）
@@ -75,12 +76,13 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
+powershell -ExecutionPolicy Bypass -File scripts\local_mysql.ps1 start
 python scripts/init_db.py
 python scripts/seed_demo.py
 uvicorn app.main:app --port 8000
 ```
 
-> Windows PowerShell 下，把 `python3` 换成 `python`，把 `source .venv/bin/activate` 换成 `.\.venv\Scripts\Activate.ps1`，其余命令相同。首次运行会下载 BGE 中文句向量模型；Hugging Face 不可直连时，`.env` 已配置 `HF_ENDPOINT=https://hf-mirror.com`。Redis 未启动时缓存会自动跳过。
+> Windows PowerShell 下，把 `python3` 换成 `python`，把 `source .venv/bin/activate` 换成 `.\.venv\Scripts\Activate.ps1`，其余命令相同。数据库默认是项目专用本地 MySQL 8（`127.0.0.1:3307`），Windows 上先执行 `powershell -ExecutionPolicy Bypass -File scripts\local_mysql.ps1 start`；macOS/Linux 可使用 `backend/docker-compose.yml` 的 MySQL（已发布到 3307）或已有 MySQL 8，先按 [backend/README.md](backend/README.md) 建库建用户。首次运行会下载 BGE 中文句向量模型；Hugging Face 不可直连时，`.env` 已配置 `HF_ENDPOINT=https://hf-mirror.com`。Redis 未启动时缓存会自动跳过。
 
 可选：立即刷新供给侧采样、回填历史指标并跑一次回溯评估：
 
@@ -113,7 +115,7 @@ npm run dev
 
 ## 技术栈
 
-- 后端：Python、FastAPI、SQLAlchemy、SQLite / MySQL、APScheduler
+- 后端：Python、FastAPI、SQLAlchemy、MySQL 8（SQLite 兼容回退）、APScheduler
 - 事件向量：sentence-transformers、PyTorch、Transformer（BAAI/bge-small-zh-v1.5）
 - 缓存：Redis（未启动时自动降级为无缓存）
 - 大模型：DeepSeek / Qwen（OpenAI 兼容接口）

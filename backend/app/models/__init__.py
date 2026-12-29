@@ -1,6 +1,7 @@
 from datetime import datetime, timezone
 
 from sqlalchemy import (
+    BigInteger,
     JSON,
     Boolean,
     DateTime,
@@ -110,8 +111,8 @@ class Account(Base):
     formats: Mapped[list] = mapped_column(JSON, default=list)
     duration_s: Mapped[str | None] = mapped_column(String(32), default=None)
     posting_window: Mapped[str | None] = mapped_column(String(32), default=None)
-    followers: Mapped[int] = mapped_column(Integer, default=0)
-    avg_views: Mapped[int] = mapped_column(Integer, default=0)
+    followers: Mapped[int] = mapped_column(BigInteger, default=0)
+    avg_views: Mapped[int] = mapped_column(BigInteger, default=0)
     profile_json: Mapped[dict] = mapped_column(JSON, default=dict)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
@@ -128,8 +129,8 @@ class AccountWork(Base):
         ForeignKey("account.id", ondelete="CASCADE"), index=True
     )
     title: Mapped[str] = mapped_column(String(255))
-    views: Mapped[int] = mapped_column(Integer, default=0)
-    likes: Mapped[int] = mapped_column(Integer, default=0)
+    views: Mapped[int] = mapped_column(BigInteger, default=0)
+    likes: Mapped[int] = mapped_column(BigInteger, default=0)
     published_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
     account: Mapped[Account] = relationship(back_populates="works")
@@ -210,9 +211,9 @@ class SupplyWork(Base):
     bvid: Mapped[str] = mapped_column(String(32))
     title: Mapped[str] = mapped_column(String(512))
     author: Mapped[str] = mapped_column(String(128), default="")
-    mid: Mapped[int] = mapped_column(Integer, default=0)
-    play: Mapped[int] = mapped_column(Integer, default=0)
-    like: Mapped[int] = mapped_column(Integer, default=0)
+    mid: Mapped[int] = mapped_column(BigInteger, default=0)
+    play: Mapped[int] = mapped_column(BigInteger, default=0)
+    like: Mapped[int] = mapped_column(BigInteger, default=0)
     pubdate: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
     url: Mapped[str | None] = mapped_column(String(512), default=None)
     query: Mapped[str | None] = mapped_column(String(255), default=None)

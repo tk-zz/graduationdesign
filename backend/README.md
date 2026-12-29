@@ -1,6 +1,6 @@
 # 潮汐 TIDE · 后端
 
-短视频热点选题推荐系统 后端（FastAPI + SQLAlchemy）。
+短视频热点选题推荐系统 后端（FastAPI + SQLAlchemy，默认 MySQL 8）。
 
 > Windows PowerShell 下，把 `python3` 换成 `python`，把 `source .venv/bin/activate` 换成 `.\.venv\Scripts\Activate.ps1`，其余命令相同。
 
@@ -12,11 +12,28 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-cp .env.example .env        # 默认用 SQLite，无需装 MySQL
+cp .env.example .env        # 默认连接 127.0.0.1:3307 的项目专用 MySQL
+powershell -ExecutionPolicy Bypass -File scripts\local_mysql.ps1 start
 python scripts/init_db.py   # 建表 + 建演示账号「小城食记」
 python scripts/seed_demo.py # 写入 3 个演示账号、历史作品、事件、推荐与方案
 uvicorn app.main:app --reload --port 8000
 ```
+
+## MySQL 数据库
+
+- Windows 开发默认使用项目专用本地 MySQL 8 实例：`127.0.0.1:3307`，数据目录 `data/mysql-local`，应用账号 `tide / tide`，数据库 `tide`。
+- 实例是当前用户的后台进程，不是 Windows 服务；机器重启后需要再执行：
+
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File scripts\local_mysql.ps1 start
+  powershell -ExecutionPolicy Bypass -File scripts\local_mysql.ps1 status
+  powershell -ExecutionPolicy Bypass -File scripts\local_mysql.ps1 stop
+  ```
+
+  首次启动会自动初始化数据目录、创建 `tide` / `tide_test` 数据库和 `tide/tide` 用户。本地 root 密码保存在 `data/mysql-local-root.cnf`（本地文件，不入 Git）；应用只使用 `tide` 账号。
+- 本机原有的 MySQL80 服务（3306）保持不动。如果后续想改用已有 MySQL 8：用 root 执行 `scripts/setup_mysql.sql` 创建库和用户，再修改 `.env` 的连接地址和端口。
+- 也可以使用 Docker：`docker compose up -d mysql redis`。项目把 MySQL 发布到 3307（与 `.env.example` 一致）；若改为 3306，请同步修改 `.env`。使用 Docker 前需要先停掉本地 3307 实例，避免端口冲突。
+- SQLite 仍保留为兼容回退：把 `.env` 的 `DATABASE_URL` 改为 `sqlite:///./data/tide.db` 即可。测试默认仍使用 SQLite 测试库。
 
 可选：立即刷新供给侧采样、回填历史指标并跑一次回溯评估：
 
@@ -30,7 +47,18 @@ python scripts/refresh_supply.py --limit 5 --pages 1
 
 首次运行会下载 BGE 中文句向量模型；Hugging Face 不可直连时 `.env` 已配置 `HF_ENDPOINT=https://hf-mirror.com`。模型不可用时事件聚合自动回退到字符二元组。Redis 未启动时缓存自动跳过。
 
-> 升级提示：如果是从旧版本数据库升级，`EventMetric.heat` 的口径已经改为平台归一化值，旧的指标快照不能直接混用。建议删除 `data/tide.db` 后重新 seed，或执行 `python scripts/backfill_metrics.py --hours 48 --reset` 重算历史指标。`supply_work` 等新表会在启动或脚本执行时自动创建。旧 `.env` 请对照 `.env.example` 补齐 `EMBEDDING_*`、`HF_ENDPOINT` 和 `REDIS_*`；不补时句向量自动回退、Redis 缓存自动跳过。
+> 升级提示：如果是从旧版本数据库升级，`EventMetric.heat` 的口径已经改为平台归一化值，旧的指标快照不能直接混用。旧的 SQLite 数据请先用下方迁移脚本迁到 MySQL，再执行 `python scripts/backfill_metrics.py --hours 48 --reset` 重算历史指标。`supply_work` 等新表会在启动或脚本执行时自动创建。旧 `.env` 请对照 `.env.example` 补齐 `EMBEDDING_*`、`HF_ENDPOINT` 和 `REDIS_*`；不补时句向量自动回退、Redis 缓存自动跳过。
+
+## SQLite → MySQL 迁移
+
+迁移脚本会按外键顺序复制所有业务表，核对每张表的行数；目标库已有同名表时需要加 `--replace`（会先删除目标库里的 Tide 表再重建）。
+
+```bash
+# 先停止后端，并备份 data/tide.db
+python scripts/migrate_sqlite_to_mysql.py --target "mysql+pymysql://tide:tide@127.0.0.1:3307/tide?charset=utf8mb4" --replace
+```
+
+本项目已用该脚本把 SQLite 中的演示数据迁移到本地 MySQL；当前应用默认读写 `tide` 库。
 
 ## 数据管线
 
@@ -196,15 +224,15 @@ pytest -q
 可用 MySQL 8 跑同一套测试（测试会 drop / create 表，请使用专用测试库）：
 
 ```powershell
-$env:TEST_DATABASE_URL = 'mysql+pymysql://tide:tide@127.0.0.1:3306/tide_test?charset=utf8mb4'
+$env:TEST_DATABASE_URL = 'mysql+pymysql://tide:tide@127.0.0.1:3307/tide_test?charset=utf8mb4'
 pytest -q
 ```
 
-当前 SQLite 与 MySQL 8.0.44 均通过 25 项测试。
+当前 SQLite 与 MySQL 8.0.44 均通过 26 项测试。
 
 ## 说明
 
 - 事件聚合优先使用 BGE 句向量，依赖或模型不可用时回退字符二元组；向量模型首次加载较慢，后续会使用本地缓存。
 - B 站供给采样来自公开搜索、按相关度排序，属于采样口径；补充全量作品数需要更换数据源或做更完整的抓取。
 - 当前反爬和合规约束下只读取公开元数据，不下载视频、不登录、不采集个人信息。
-- SQLite 和 MySQL 8.0.44 均已实机跑通测试；Redis 缓存通过假客户端单元测试，真实 Redis 7 可通过 `docker compose up -d` 启动后使用。
+- 运行默认使用 MySQL 8.0.44；SQLite 仅作为兼容回退和默认测试库。Redis 缓存通过假客户端单元测试，真实 Redis 7 可通过 `docker compose up -d` 启动后使用。
