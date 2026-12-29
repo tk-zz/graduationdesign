@@ -27,13 +27,20 @@
   - B 站公开搜索采样写入 `supply_work`，有采样时接入 `supply_24h`、`head_concentration` 和 BOI；无采样时回退到原始条目数
   - 注意：B 站搜索按相关度返回，属于采样口径，不是平台全量新增作品数
   - 探测/刷新脚本与说明见 [backend/README.md](backend/README.md)
-- [ ] 前端接入真实接口（Vue 3）
+- [x] 前端接入真实接口（Vue 3 + Vite + TypeScript + Pinia + Element Plus + ECharts）
+  - [x] 全局布局、账号切换与三套后端数据源封装
+  - [x] 热点雷达：平台/领域/阶段筛选、搜索、48h 微曲线、生命周期与采集健康度
+  - [x] 事件详情：热度曲线、热度 vs 供给、关键指标、阶段时间轴、供给 Top5 与来源原文
+  - [x] 选题推荐：账号画像、历史作品表现、6 维分项解释、生成选题、切换账号
+  - [x] 方案详情：3 个标题候选、切入角度、钩子、6 镜分镜、证据链、风险与反馈
+  - [x] 评估看板、账号管理、数据看板，全部调用真实 API
+  - [x] 移动端响应式布局（底部导航）
 - [ ] 评估：回溯式离线评估 + 人工盲评 + 消融实验
   - [x] 回溯式离线评估与指标回填脚本（`scripts/backfill_metrics.py`、`scripts/evaluate.py`）
   - [ ] 人工盲评、消融实验
 - [ ] 论文撰写
 
-本轮后，后端核心链路（采集 → 指标 → 账号 → 推荐 → 生成 → 反馈 → 评估）已基本打通；剩余主要是前端接入、真实数据积累和论文实验。
+后端核心链路（采集 → 指标 → 账号 → 推荐 → 生成 → 反馈 → 评估）与前端核心页面均已打通；剩余主要是真实数据积累、人工评测和论文实验。
 
 ## 目录结构
 
@@ -49,7 +56,12 @@
 │   ├── scripts/                 # 初始化、演示数据、采集、供给刷新、指标回填与评估
 │   ├── tests/                   # 测试
 │   └── docs/api-examples/       # 接口约定示例
-├── work/                        # 界面设计稿与截图（样例数据）
+├── frontend/                    # 前端（Vue 3 + Vite + TypeScript）
+│   ├── src/api/                 # 接口封装与类型
+│   ├── src/components/          # 布局、图表、分数条、阶段徽章等
+│   ├── src/views/               # 7 个页面
+│   └── src/stores/              # 账号与全局状态
+├── work/                        # 界面设计稿与前后端实际页面截图
 ├── 毕设目标澄清与初步工作方向.md
 ├── 项目架构说明.md
 └── 界面效果说明.md
@@ -78,11 +90,26 @@ python scripts/evaluate.py --account-id 1 --horizon-hours 24
 python scripts/refresh_supply.py --limit 5 --pages 1
 ```
 
-- 接口文档：http://127.0.0.1:8000/docs
-- 数据看板：http://127.0.0.1:8000/dashboard
+- 后端接口文档：http://127.0.0.1:8000/docs
+- 后端静态采集看板：http://127.0.0.1:8000/dashboard
+- 前端数据看板：http://127.0.0.1:5173/dashboard
 - 采集数据看板展示原始条目数、聚合事件数、BOI 排行、每日采集量与采集日志
 
 更详细的启动、数据管线与接口说明见 [backend/README.md](backend/README.md)。
+
+## 前端启动
+
+后端运行在 `http://127.0.0.1:8000` 后，另开一个终端：
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+打开 http://127.0.0.1:5173 。开发服务器会把 `/api` 和 `/docs` 代理到后端；默认账号为 seed 生成的「小城食记」，另外还有「数码观察」「剧情研究所」可用于演示账号切换。完整说明见 [frontend/README.md](frontend/README.md)。
+
+前端页面截图见 `work/shot/app-*.png`。
 
 ## 技术栈
 
@@ -90,7 +117,7 @@ python scripts/refresh_supply.py --limit 5 --pages 1
 - 事件向量：sentence-transformers、PyTorch、Transformer（BAAI/bge-small-zh-v1.5）
 - 缓存：Redis（未启动时自动降级为无缓存）
 - 大模型：DeepSeek / Qwen（OpenAI 兼容接口）
-- 前端（规划）：Vue 3 + Vite + Element Plus + ECharts
+- 前端：Vue 3 + Vite + TypeScript + Pinia + Vue Router + Element Plus + ECharts
 
 ## 分支约定
 

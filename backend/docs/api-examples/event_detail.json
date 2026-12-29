@@ -11,10 +11,10 @@
   "platforms": [
     "weibo"
   ],
-  "first_seen_at": "2026-12-26T03:26:53.198871",
-  "last_seen_at": "2026-12-28T02:26:53.198871",
+  "first_seen_at": "2026-12-27T03:48:12.414361",
+  "last_seen_at": "2026-12-29T02:48:12.414361",
   "metric": {
-    "ts": "2026-12-28T03:00:00",
+    "ts": "2026-12-29T03:00:00",
     "heat": 45.76006055128062,
     "heat_growth_24h": 0.4668798076923076,
     "acceleration": 0.4668798076923076,
@@ -40,7 +40,7 @@
   },
   "metric_history": [
     {
-      "ts": "2026-12-28T03:00:00",
+      "ts": "2026-12-29T03:00:00",
       "heat": 45.76006055128062,
       "heat_growth_24h": 0.4668798076923076,
       "acceleration": 0.4668798076923076,
@@ -56,42 +56,42 @@
       "title": "AI 生成年画 / 赛博春联",
       "url": "https://s.weibo.com/weibo?q=AI 生成年画 / 赛博春联",
       "heat": 91533.3,
-      "fetched_at": "2026-12-28T02:26:53.198871"
+      "fetched_at": "2026-12-29T02:48:12.414361"
     },
     {
       "platform": "weibo",
       "title": "AI 生成年画 / 赛博春联",
       "url": "https://s.weibo.com/weibo?q=AI 生成年画 / 赛博春联",
       "heat": 85200.0,
-      "fetched_at": "2026-12-27T21:26:53.198871"
+      "fetched_at": "2026-12-28T21:48:12.414361"
     },
     {
       "platform": "weibo",
       "title": "AI 生成年画 / 赛博春联",
       "url": "https://s.weibo.com/weibo?q=AI 生成年画 / 赛博春联",
       "heat": 77600.0,
-      "fetched_at": "2026-12-27T15:26:53.198871"
+      "fetched_at": "2026-12-28T15:48:12.414361"
     },
     {
       "platform": "weibo",
       "title": "AI 生成年画 / 赛博春联",
       "url": "https://s.weibo.com/weibo?q=AI 生成年画 / 赛博春联",
       "heat": 62400.0,
-      "fetched_at": "2026-12-27T03:26:53.198871"
+      "fetched_at": "2026-12-28T03:48:12.414361"
     },
     {
       "platform": "weibo",
       "title": "AI 生成年画 / 赛博春联",
       "url": "https://s.weibo.com/weibo?q=AI 生成年画 / 赛博春联",
       "heat": 47200.0,
-      "fetched_at": "2026-12-26T15:26:53.198871"
+      "fetched_at": "2026-12-27T15:48:12.414361"
     },
     {
       "platform": "weibo",
       "title": "AI 生成年画 / 赛博春联",
       "url": "https://s.weibo.com/weibo?q=AI 生成年画 / 赛博春联",
       "heat": 32000.0,
-      "fetched_at": "2026-12-26T03:26:53.198871"
+      "fetched_at": "2026-12-27T03:48:12.414361"
     }
   ]
 }

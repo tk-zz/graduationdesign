@@ -14,7 +14,7 @@ pip install -r requirements.txt
 
 cp .env.example .env        # 默认用 SQLite，无需装 MySQL
 python scripts/init_db.py   # 建表 + 建演示账号「小城食记」
-python scripts/seed_demo.py # 写入演示数据 + 生成推荐 + 生成方案
+python scripts/seed_demo.py # 写入 3 个演示账号、历史作品、事件、推荐与方案
 uvicorn app.main:app --reload --port 8000
 ```
 
@@ -167,7 +167,7 @@ python scripts/evaluate.py --account-id 1 --horizon-hours 24
 | GET | /api/pipeline/logs | 采集运行日志（最近 N 次） |
 | GET | /api/stats | 数据看板统计 |
 | GET | /dashboard | 采集数据看板页面 |
-| GET | /api/events | 事件列表（按 BOI 排序，含 `supply` 摘要） |
+| GET | /api/events | 事件列表（按 BOI 排序，含 `supply` 摘要和 48h `sparkline`） |
 | GET | /api/events/{id} | 事件详情（指标历史 + 来源 + 供给 Top5） |
 | GET | /api/events/{id}/supply | 读取供给侧采样摘要与 Top5 |
 | POST | /api/events/{id}/supply/refresh?pages=2 | 刷新供给采样并重算指标 |
@@ -181,6 +181,7 @@ python scripts/evaluate.py --account-id 1 --horizon-hours 24
 | GET | /api/plans/{id} | 方案详情（含证据引用、反馈） |
 | POST | /api/plans/{id}/feedback | 提交方案反馈 |
 | GET | /api/plans/{id}/feedback | 查看方案反馈 |
+| GET | /api/evaluation?account_id=1&horizon_hours=24&top_k=4 | 只读回溯评估，返回账号推荐与纯热榜基线的命中率、uplift 和匹配度 |
 
 接口响应示例见 `docs/api-examples/`（由 `scripts/dump_api_examples.py` 生成）。
 

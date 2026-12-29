@@ -1,9 +1,9 @@
 {
-  "batch_id": "89255755aa3f",
+  "batch_id": "df4e775bd3c3",
   "items": [
     {
       "id": 1,
-      "batch_id": "89255755aa3f",
+      "batch_id": "df4e775bd3c3",
       "rank": 1,
       "score": 66.9,
       "sub_scores": {
@@ -23,7 +23,7 @@
         "summary": null
       },
       "metric": {
-        "ts": "2026-12-28T03:00:00",
+        "ts": "2026-12-29T03:00:00",
         "heat": 28.214687085059754,
         "heat_growth_24h": 0.29741379310344834,
         "acceleration": 0.29741379310344834,
@@ -49,7 +49,7 @@
     },
     {
       "id": 2,
-      "batch_id": "89255755aa3f",
+      "batch_id": "df4e775bd3c3",
       "rank": 2,
       "score": 65.3,
       "sub_scores": {
@@ -69,7 +69,7 @@
         "summary": null
       },
       "metric": {
-        "ts": "2026-12-28T03:00:00",
+        "ts": "2026-12-29T03:00:00",
         "heat": 20.22208801932522,
         "heat_growth_24h": 0.24845679012345687,
         "acceleration": 0.24845679012345687,
@@ -95,7 +95,7 @@
     },
     {
       "id": 3,
-      "batch_id": "89255755aa3f",
+      "batch_id": "df4e775bd3c3",
       "rank": 3,
       "score": 65.5,
       "sub_scores": {
@@ -115,7 +115,7 @@
         "summary": null
       },
       "metric": {
-        "ts": "2026-12-28T03:00:00",
+        "ts": "2026-12-29T03:00:00",
         "heat": 20.88909197075621,
         "heat_growth_24h": 0.226782149148561,
         "acceleration": 0.226782149148561,
@@ -141,7 +141,7 @@
     },
     {
       "id": 4,
-      "batch_id": "89255755aa3f",
+      "batch_id": "df4e775bd3c3",
       "rank": 4,
       "score": 54.5,
       "sub_scores": {
@@ -161,7 +161,7 @@
         "summary": null
       },
       "metric": {
-        "ts": "2026-12-28T03:00:00",
+        "ts": "2026-12-29T03:00:00",
         "heat": 7.048984946167752,
         "heat_growth_24h": -0.040816326530612325,
         "acceleration": -0.040816326530612325,

@@ -38,6 +38,8 @@ def test_pipeline_events_recommend_plan() -> None:
         events = client.get("/api/events").json()
         assert len(events) > 0
         assert events[0]["metric"] is not None
+        assert events[0]["sparkline"]
+        assert events[0]["sparkline"][-1]["heat"] == events[0]["metric"]["heat"]
 
         detail = client.get(f"/api/events/{events[0]['id']}").json()
         assert "sources" in detail and "metric_history" in detail
@@ -86,3 +88,11 @@ def test_pipeline_events_recommend_plan() -> None:
         feedback = client.get(f"/api/plans/{p['id']}/feedback").json()
         assert len(feedback) == 1
         assert len(client.get(f"/api/plans/{p['id']}").json()["feedback"]) == 1
+
+        evaluation = client.get(
+            "/api/evaluation", params={"account_id": account["id"]}
+        )
+        assert evaluation.status_code == 200
+        eval_data = evaluation.json()
+        assert eval_data["account_id"] == account["id"]
+        assert "aggregate" in eval_data and "windows" in eval_data

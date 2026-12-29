@@ -31,7 +31,18 @@ def list_events(
     rows = []
     for ev in events:
         m = latest_metric(db, ev.id)
-        rows.append(event_to_dict(db, ev, m))
+        row = event_to_dict(db, ev, m)
+        history = db.execute(
+            select(EventMetric)
+            .where(EventMetric.event_id == ev.id)
+            .order_by(EventMetric.ts.desc())
+            .limit(48)
+        ).scalars().all()
+        row["sparkline"] = [
+            {"ts": item.ts.isoformat(), "heat": item.heat, "boi": item.boi}
+            for item in reversed(history)
+        ]
+        rows.append(row)
     rows.sort(key=lambda r: (r["metric"] or {}).get("boi") or 0, reverse=True)
     result = rows[:limit]
     cache_set(cache_key, result)

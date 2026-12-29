@@ -1,7 +1,7 @@
 """B 站供给采样的落库与读取。
 
-这里只管理供给侧采样数据，不修改 EventMetric 的 supply_24h / BOI 口径；
-现有指标仍使用原始条目数，后续确认口径后再决定是否接入。
+有可用供给采样时，指标层使用本模块返回的 supply_24h、supply_growth 和
+head_concentration；没有采样时回退到原始条目计数。
 """
 
 from __future__ import annotations

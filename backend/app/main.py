@@ -3,7 +3,15 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import accounts, dashboard, events, meta, plans, recommendations
+from app.api.routes import (
+    accounts,
+    dashboard,
+    evaluation,
+    events,
+    meta,
+    plans,
+    recommendations,
+)
 from app.db.base import Base
 from app.db.session import engine
 from app.scheduler import start_scheduler
@@ -25,7 +33,15 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-for router in (meta.router, events.router, accounts.router, recommendations.router, plans.router, dashboard.router):
+for router in (
+    meta.router,
+    events.router,
+    accounts.router,
+    recommendations.router,
+    plans.router,
+    evaluation.router,
+    dashboard.router,
+):
     app.include_router(router)
 
 
