@@ -30,8 +30,8 @@ class Settings(BaseSettings):
     hf_endpoint: str = ""
 
     llm_api_key: str = ""
-    llm_base_url: str = "https://api.deepseek.com"
-    llm_model: str = "deepseek-chat"
+    llm_base_url: str = "https://open.bigmodel.cn/api/paas/v4"
+    llm_model: str = "glm-4.7-flash"
 
     @property
     def enabled_platforms(self) -> list[str]:

@@ -82,7 +82,7 @@ python scripts/seed_demo.py
 uvicorn app.main:app --port 8000
 ```
 
-> Windows PowerShell 下，把 `python3` 换成 `python`，把 `source .venv/bin/activate` 换成 `.\.venv\Scripts\Activate.ps1`，其余命令相同。数据库默认是项目专用本地 MySQL 8（`127.0.0.1:3307`），Windows 上先执行 `powershell -ExecutionPolicy Bypass -File scripts\local_mysql.ps1 start`；macOS/Linux 可使用 `backend/docker-compose.yml` 的 MySQL（已发布到 3307）或已有 MySQL 8，先按 [backend/README.md](backend/README.md) 建库建用户。首次运行会下载 BGE 中文句向量模型；Hugging Face 不可直连时，`.env` 已配置 `HF_ENDPOINT=https://hf-mirror.com`。Redis 未启动时缓存会自动跳过。
+> Windows PowerShell 下，把 `python3` 换成 `python`，把 `source .venv/bin/activate` 换成 `.\.venv\Scripts\Activate.ps1`，其余命令相同。数据库默认是项目专用本地 MySQL 8（`127.0.0.1:3307`），Windows 上先执行 `powershell -ExecutionPolicy Bypass -File scripts\local_mysql.ps1 start`；macOS/Linux 可使用 `backend/docker-compose.yml` 的 MySQL（已发布到 3307）或已有 MySQL 8，先按 [backend/README.md](backend/README.md) 建库建用户。首次运行会下载 BGE 中文句向量模型；Hugging Face 不可直连时，`.env` 已配置 `HF_ENDPOINT=https://hf-mirror.com`。Redis 未启动时缓存会自动跳过。大模型默认指向智谱 BigModel 的 `glm-4.7-flash`，在 `backend/.env` 填 `LLM_API_KEY` 后重新生成方案即可启用。
 
 可选：立即刷新供给侧采样、回填历史指标并跑一次回溯评估：
 
@@ -118,7 +118,7 @@ npm run dev
 - 后端：Python、FastAPI、SQLAlchemy、MySQL 8（SQLite 兼容回退）、APScheduler
 - 事件向量：sentence-transformers、PyTorch、Transformer（BAAI/bge-small-zh-v1.5）
 - 缓存：Redis（未启动时自动降级为无缓存）
-- 大模型：DeepSeek / Qwen（OpenAI 兼容接口）
+- 大模型：智谱 BigModel GLM-4.7-Flash（默认）/ DeepSeek / Qwen（OpenAI 兼容接口）
 - 前端：Vue 3 + Vite + TypeScript + Pinia + Vue Router + Element Plus + ECharts
 
 ## 分支约定

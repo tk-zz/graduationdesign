@@ -156,6 +156,16 @@ Redis 连不上时所有缓存函数静默退化为 no-op，不影响 SQLite / M
 - 没有 `LLM_API_KEY` 时使用 `model = stub-template`，但结构、引用和接口字段保持一致。
 - 方案的 `evidence` 中会保存本次证据包及 `citations` / `evidence_ids`。
 
+当前默认配置指向智谱 BigModel 的免费 `glm-4.7-flash`（支持 JSON 模式）：
+
+```env
+LLM_API_KEY=
+LLM_BASE_URL=https://open.bigmodel.cn/api/paas/v4
+LLM_MODEL=glm-4.7-flash
+```
+
+在 [智谱标准 API Key 页面](https://bigmodel.cn/usercenter/proj-mgmt/apikeys) 创建 Key 后填入 `LLM_API_KEY`，重启后端再重新生成方案即可。注意选择“标准 API Key”，不要使用 Coding Plan 套餐 Key；DeepSeek/Qwen 可通过修改 `LLM_BASE_URL` 和 `LLM_MODEL` 切换。
+
 ## 供给侧采样
 
 `scripts/probe_supply.py` 只读探测 B 站公开搜索能否提供近 24h 作品数和头部集中度：
